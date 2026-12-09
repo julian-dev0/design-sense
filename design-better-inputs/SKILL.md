@@ -1,6 +1,9 @@
 ---
 name: design-better-inputs
 description: Design and implement polished, compact, accessible input fields and form interactions in web apps and SaaS dashboards. Use when building, reviewing, or redesigning forms, text fields, time and date controls, availability and scheduling editors, dropdowns, filters, settings, numeric inputs, or multi-select controls, including when a user dislikes generic browser inputs or overly dense administrative forms.
+license: MIT
+metadata:
+  version: "1.1.0"
 ---
 
 # Better Form Inputs
@@ -49,7 +52,7 @@ Use existing semantic theme tokens first. Only use these defaults if the project
 
 - Dark surface hierarchy: page #17181C, card #22242A, field #2B2D35, hover #32343E, subtle border #41434D; light themes use equivalent light neutral tokens.
 - Field height: 40–44px by default, approximately 36–40px for deliberate dense desktop variants. Maintain generous touch areas (aim for 44px).
-- Field radius: 8–10px; horizontal padding: 12px; text: 14px or the existing type scale; icons: 16–18px. Avoid tiny text, default high-contrast white outlines, overly rounded pills for every field, and black-on-black inputs.
+- Field radius: 8–10px; horizontal padding: 12px; icons: 16–18px. Text inside inputs, selects and textareas: at least 16px on touch devices (e.g. `font-size: max(1rem, 1em)`), because iOS Safari zooms the page when a smaller field gets focus; 14px is fine for labels and for desktop-only dense views. Avoid tiny text, default high-contrast white outlines, overly rounded pills for every field, and black-on-black inputs.
 - Prefer soft filled surfaces with clear boundaries against the parent. Add a subtle outline if needed for contrast. Keep default borders quiet; show a distinct focus ring, not only a color change. Use roughly 150ms transitions and respect reduced motion.
 - Use the existing accent for selection and focus. If the project defines no accent, use royal blue (#4169E1) for selection/focus and mandarin orange (#FF7939) for primary commit actions. Adapt contrast and do not impose these colors on an existing brand.
 - Use semantic success, warning, error, and neutral indicators with readable text or icons; do not rely on color alone. Display units, values, placeholder, labels, and disabled states with distinct hierarchy.
@@ -61,6 +64,16 @@ Use existing semantic theme tokens first. Only use these defaults if the project
 - Follow native semantics and accessibility patterns for comboboxes, radios, checkboxes, switches, and spinbuttons. Escape closes popovers, selection works by keyboard, and popovers must not clip behind dialogs or containers.
 - Provide actionable inline error text without moving or hiding it; preserve values after validation failures. Do not trap focus or swallow submit/Enter behavior. Do not change immediate vs deferred saving without authorization.
 - Make all controls work with keyboard, mouse, and touch. Use appropriate mobile keyboards; avoid hover-only actions. Support long labels, localized dates/times, narrow widths, zoom, and high contrast.
+
+### Typing, autofill and validation
+
+- Set `autocomplete` to the specific token (`email`, `current-password`, `new-password`, `one-time-code`, `street-address`, `postal-code`, `cc-number`). Use `inputmode` for the on-screen keyboard and `enterkeyhint` for the Enter key label.
+- Do not use `type="number"` for codes, postal codes, phone or card numbers: it drops leading zeros and changes the value on scroll. Use `type="text"` with `inputmode="numeric"`.
+- Keep one value in one field. Do not split codes or phone numbers into auto-advancing boxes, and never block paste or password managers.
+- Show errors after the user has finished with a field or tried to submit, not while they are still typing for the first time. Prefer `:user-invalid` over `:invalid`, and keep `aria-invalid` in sync because CSS does not set it.
+- Do not disable the submit button to enforce validation; let the user submit and point to what is wrong. Disabling it while a valid submission is in flight is fine.
+- Auto-growing textareas: use `field-sizing: content` with `min-height` and `max-height`, and check browser support; where it is missing, keep a usable fixed height or the project's existing resize helper.
+- When Enter submits, ignore it while an input method is composing (`event.isComposing`), otherwise users typing Japanese, Chinese or Korean submit half-written text.
 
 ## 6. Verify before completion
 

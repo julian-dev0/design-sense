@@ -39,6 +39,7 @@ When you build, review or redesign anything with input fields, the agent will:
 3. **Compose around the task.** Group related inputs in one surface, keep labels visible, use progressive disclosure for optional fields. For schedules: one compact row per weekday, empty days say "No availability specified" with a plus action, and "unspecified" is kept distinct from "unavailable".
 4. **Apply a calm visual language.** Soft filled surfaces, 40-44 px fields, 8-10 px radius, visible focus ring, about 150 ms transitions, reduced-motion respected. Your own tokens win; the built-in defaults only apply if the project has none.
 5. **Cover every state.** Empty, filled, hover, focus, selected, disabled, read-only, invalid, loading. Labels and errors are wired up for screen readers, everything works with keyboard, mouse and touch.
+   It also gets the details right that make forms annoying when they are wrong: no zoom-on-focus on iPhones, the correct mobile keyboard and autofill, paste never blocked, errors only after the user is done typing.
 6. **Verify.** Run your tests, type checks and build; when a browser is available, check light and dark themes at desktop and 360 px, tab through the form, and test validation and edge cases such as overnight shifts.
 
 It only changes what you asked for. An explicit local edit does not turn into an app-wide redesign.
