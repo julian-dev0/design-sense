@@ -1,0 +1,14 @@
+interface:
+  display_name: Better Form Inputs
+  short_description: Design polished, accessible form controls
+  default_prompt: Use $design-better-inputs to improve the input fields and form interactions
+    in this project.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
