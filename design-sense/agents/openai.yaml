@@ -1,0 +1,8 @@
+interface:
+  display_name: Design Sense
+  short_description: Work like a senior UI/UX and web designer
+  default_prompt: Use $design-sense to design and build this interface, then review it like a real visitor.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  allow_implicit_invocation: true

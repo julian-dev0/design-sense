@@ -1,107 +1,122 @@
 <p align="center">
-  <img src="design-better-inputs/assets/icon.svg" alt="design-better-inputs icon" width="96" height="96">
+  <img src="design-sense/assets/icon.svg" alt="design-sense icon" width="96" height="96">
 </p>
 
-<h1 align="center">design-better-inputs</h1>
+<h1 align="center">design-sense</h1>
 
-An [Agent Skill](https://agentskills.io) that teaches your AI coding agent to build **better form inputs**: compact, accessible, purpose-designed controls instead of the generic browser defaults or the dense "admin panel" look.
+An [Agent Skill](https://agentskills.io) that makes your AI coding agent work like a **senior UI/UX and web designer**: it builds websites, apps and dashboards that look made for their subject, and it reviews its own work the way a real visitor would before calling it done.
 
-Works with Claude Code, Codex, Gemini CLI and any agent that reads `SKILL.md` skills.
+Works with Claude Code, Codex, Gemini CLI and any agent that reads `SKILL.md` skills. Formerly `design-better-inputs`; the form guidance is still included.
 
 ## The problem
 
-Ask an AI agent for "a form" and you usually get a column of identical white boxes: a plain `<input type="time">` for a shift, a dropdown for a yes/no choice, twelve empty fields for optional data. It works, but it is slow to use and looks unfinished.
+Ask an AI agent for a website and you get something that works but looks like every other generated page: the same centered hero, three icon cards, a purple gradient, or lately a cream background with a fancy serif and one green accent. Underneath, small things are broken: grey text that fails contrast, inputs without labels, a layout that scrolls sideways on phones.
 
-This skill gives the agent a clear method and a set of opinions for forms that are faster to fill in and pleasant to look at.
+Models converge on the same safe defaults. Good designers don't: they start from the subject, make deliberate choices, and look critically at what they built.
 
 ## What the skill does
 
-When you build, review or redesign anything with input fields, the agent will:
+1. **Understands the job** before designing: who uses it, on what device, the one job of the screen, real content instead of lorem ipsum.
+2. **Names the surface** (selling, working, reading, buying, showing) and spends boldness only where it pays off.
+3. **Proposes two or three directions** in a few lines each and lets you choose before building (it skips the question when you said "just build" or nobody is there to answer). Directions come from the subject, not from habit: 13 starting points, from quiet Swiss precision to bold poster, warm craft to dense professional, plus dials for density, temperature, contrast and formality. It names the current AI house style and steers away from it unless the subject calls for it.
+4. **Builds a system first**: type scale, OKLCH color roles with light and dark themes, spacing scale, radii, shadows, motion tokens.
+5. **Builds complete**: every state (empty, loading, error, success, long content), accessible forms, purposeful motion, specific copy.
+6. **Avoids the AI look**: a reference of what gives generated design away (layout grammar, palettes, type, icons, motion, copy phrases) with what to do instead, plus a self-test.
+7. **Looks at its own work like a person**: renders screenshots on desktop and phone, answers first-impression questions as the intended visitor, walks through tasks as different people, runs a measurement script, and scores 12 areas. It does not hand over while any area scores below 4 of 5.
 
-1. **Inspect first.** Read your design tokens, shared components, validation and form state. It keeps your brand, themes and data contracts, and avoids adding a new UI library when your existing primitives are enough.
-2. **Pick the control by intent**, not by habit:
+The guidance is grounded in research on what people respond to: snap judgments in 50 ms, why simple and familiar layouts win first impressions, how people scan, why real photos beat stock, how speed and accessibility affect results. Sources are listed in `references/evidence.md`.
 
-   | Intent | Pattern |
-   |---|---|
-   | Free text, email, password | Soft filled field, persistent label, optional icon, correct `type` and `autocomplete` |
-   | Currency, duration, units | Numeric field with built-in unit suffix |
-   | Small bounded integer | Minus / value / plus stepper |
-   | Start and end time | One time-range surface with arrow and calculated duration |
-   | Date or date range | Date picker or paired range with calendar access |
-   | 2-4 exclusive choices | Segmented control instead of a dropdown |
-   | Many choices | Accessible select / combobox with search |
-   | Small multi-select (weekdays) | Toggle chips |
-   | Large multi-select | Searchable checklist with removable selections |
-   | Instantly applied setting | Labeled switch |
-   | Long notes | Auto-growing textarea |
-   | Repeated optional records | Compact summaries, "add" button, editor on demand |
+## What's inside
 
-3. **Compose around the task.** Group related inputs in one surface, keep labels visible, use progressive disclosure for optional fields. For schedules: one compact row per weekday, empty days say "No availability specified" with a plus action, and "unspecified" is kept distinct from "unavailable".
-4. **Apply a calm visual language.** Soft filled surfaces, 40-44 px fields, 8-10 px radius, visible focus ring, about 150 ms transitions, reduced-motion respected. Your own tokens win; the built-in defaults only apply if the project has none.
-5. **Cover every state.** Empty, filled, hover, focus, selected, disabled, read-only, invalid, loading. Labels and errors are wired up for screen readers, everything works with keyboard, mouse and touch.
-   It also gets the details right that make forms annoying when they are wrong: no zoom-on-focus on iPhones, the correct mobile keyboard and autofill, paste never blocked, errors only after the user is done typing.
-6. **Verify.** Run your tests, type checks and build; when a browser is available, check light and dark themes at desktop and 360 px, tab through the form, and test validation and edge cases such as overnight shifts.
+```
+design-sense/
+  SKILL.md                    the workflow, priorities, quality floor, generic tells
+  references/
+    evidence.md               research on what appeals to people, with sources
+    directions.md             deriving a visual direction; 13 starting points
+    visual-system.md          type, color, spacing, layout, depth, icons, imagery, tokens
+    patterns.md               landing pages, dashboards, docs, shops, mobile, components, states
+    forms.md                  inputs, date/time, scheduling editors, validation
+    motion.md                 timing, easing, choreography, reduced motion
+    copy.md                   headlines, buttons, errors, empty states
+    ai-tells.md               what makes design look AI-generated, what to do instead
+    critique.md               the human-eye review loop and scoring rubric
+  scripts/
+    audit.js                  measures a rendered page: overflow, contrast, labels, targets, headings, focus...
+    contrast.mjs              contrast checker for hex, rgb and oklch colors (Node, no dependencies)
+  agents/openai.yaml          display metadata for OpenAI-based agents
+  assets/icon.svg
+```
 
-It only changes what you asked for. An explicit local edit does not turn into an app-wide redesign.
+The agent reads only the reference files a task needs, so simple requests stay cheap.
 
 ## Install
 
-The skill lives in the [`design-better-inputs/`](design-better-inputs) folder. Copy that folder into your agent's skills directory.
-
-**Claude Code**
-
 ```bash
-git clone https://github.com/julian-dev0/design-better-inputs.git
-cp -r design-better-inputs/design-better-inputs ~/.claude/skills/
+npx skills add julian-dev0/design-sense
 ```
 
-Use `.claude/skills/` inside a repo to share it with your team instead of installing it globally.
-
-**Codex / Gemini CLI / other agents**
+Or copy the folder by hand:
 
 ```bash
-cp -r design-better-inputs/design-better-inputs ~/.codex/skills/    # Codex
-cp -r design-better-inputs/design-better-inputs ~/.gemini/skills/   # Gemini CLI
-cp -r design-better-inputs/design-better-inputs ~/.agents/skills/   # shared agents directory
+git clone https://github.com/julian-dev0/design-sense.git
+cp -r design-sense/design-sense ~/.claude/skills/    # Claude Code
+cp -r design-sense/design-sense ~/.codex/skills/     # Codex
+cp -r design-sense/design-sense ~/.gemini/skills/    # Gemini CLI
 ```
 
-On Windows PowerShell, use `Copy-Item -Recurse` and `$HOME\.claude\skills\` (and so on).
-
-**Using the `skills` CLI**
-
-```bash
-npx skills add julian-dev0/design-better-inputs
-```
-
-Restart your agent or start a new session so the skill gets loaded.
+Start a new session afterwards. If you had `design-better-inputs` installed, remove it; this skill replaces it.
 
 ## Usage
 
-The skill triggers on its own when your task involves forms, text fields, date/time controls, dropdowns, filters, settings or multi-selects. You can also name it explicitly:
+The skill triggers on its own for UI work. Examples:
 
-- "Use design-better-inputs to redesign the signup form."
-- "Build an availability editor for weekdays with multiple time windows, using design-better-inputs."
-- "Review the settings page inputs with design-better-inputs and fix what is inconsistent."
-- "Replace the native time inputs in the shift dialog with a proper time-range control."
+- "Build a landing page for my climbing gym."
+- "Redesign this dashboard, it looks cluttered."
+- "Make the signup form better on mobile."
+- "Review the UI of this page and fix what a designer would fix."
+- "Build docs for our CLI tool."
 
-## Repository layout
+For the review loop, the agent needs a way to render pages: a browser tool, Playwright, or your dev server. Without one it still follows the checklists but tells you what it could not verify visually.
+
+### The audit script
+
+Run `scripts/audit.js` in any page (paste into the browser console, or `page.evaluate` in Playwright). It reads the page, sends nothing, and reports problems like:
 
 ```
-design-better-inputs/
-  SKILL.md          the skill itself (instructions and frontmatter)
-  agents/openai.yaml  display metadata for OpenAI-based agents
-  assets/icon.svg   icon
+error   contrast     Text contrast 2.99:1, needs 4.5:1 (11px)        label "FROM"
+error   label        Field has only a placeholder, no label           input "Email"
+warning input-size   Field text is 13px; under 16px makes iOS zoom   input "Email"
+warning target       Target is 40x23px; minimum 24x24, aim for 44x44  a "Install"
+warning headings     Heading level jumps from h2 to h4                h4 "Global options"
 ```
 
-## Notes
+### The contrast checker
 
-- The skill is plain Markdown: no scripts, no hooks, no network access. Read `SKILL.md` before you install it, it is short.
-- The default colors mentioned in the skill (dark surfaces, royal blue for focus, orange for primary actions) are only a fallback for projects without tokens. Edit `SKILL.md` to match your own palette.
-- It is framework-agnostic. The agent follows whatever stack and component library your project already uses.
+```bash
+node design-sense/scripts/contrast.mjs "#5b6168" "#fafaf9" "oklch(0.72 0.14 250)" "oklch(0.2 0.01 250)"
+```
+
+## How it was tested
+
+The skill was developed in five rounds of A/B tests in December 2026. In each round, agents built the same tasks with and without the skill: a bakery landing page, a shop owner dashboard, a mobile availability form, CLI documentation and a festival website. Every page was rendered at 1440 and 390 px in light and dark, measured with `audit.js`, and then compared blind by a separate reviewer agent that did not know which page used the skill.
+
+- **Measured problems.** With the skill (whose agents also ran its audit script while building), 8 of 8 pages had no audit errors. Without it, 6 of 8 had errors such as text contrast below 4.5:1, unlabeled fields or links without accessible names.
+- **The default look.** Without the skill, 6 of 8 pages used the same cream background with Fraunces or Instrument Serif. With the final versions of the skill, none of 10 pages did.
+- **Blind comparison.** In the last two rounds, the version with the skill was named the winner in all 4 comparisons (two of them by the reviewer's overall verdict at equal points: 45:45 and 44:44; the others 47:40 and 51:43) and was rated as looking less AI-generated in all 4 (average 4.5 vs 6.3 on a 10-point "looks generated" scale).
+- **What the tests changed.** An early version pushed so hard against the cream default that a bakery came out cold blue and lost the blind test ("looks like a bank"). The skill now puts fit to the subject before novelty. Tests also showed that examples in the skill prime agents to copy them, and that agents skip checks unless the skill insists, so the review gate is now explicit.
+
+These are small samples judged by AI reviewers, not a user study. Treat them as evidence that the process works, not as a guarantee for every page.
+
+## Limits
+
+- A skill improves judgment and process; it does not replace a human designer for brand strategy, user research or real photography.
+- Automated checks catch only part of accessibility. The review loop helps, but test important products with real users and assistive technology.
+- Font and palette suggestions are starting points. Your brand always wins.
 
 ## Contributing
 
-Issues and pull requests are welcome, especially new control patterns, accessibility improvements and corrections.
+Issues and pull requests are welcome, especially new directions, better patterns and corrections to the research notes.
 
 ## License
 

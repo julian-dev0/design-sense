@@ -1,14 +1,8 @@
----
-name: design-better-inputs
-description: Design and implement polished, compact, accessible input fields and form interactions in web apps and SaaS dashboards. Use when building, reviewing, or redesigning forms, text fields, time and date controls, availability and scheduling editors, dropdowns, filters, settings, numeric inputs, or multi-select controls, including when a user dislikes generic browser inputs or overly dense administrative forms.
-license: MIT
-metadata:
-  version: "1.1.0"
----
+# Forms and inputs
 
-# Better Form Inputs
+Read this for any form, input field, filter bar, settings page, date/time control, scheduling editor or multi-select. The goal is controls that make entering and editing information faster, not merely prettier: calm, compact, clearly grouped.
 
-Build purpose-designed controls that make entering and editing information faster, not merely prettier. Prefer a calm, compact, app-like interface with soft surfaces and meaningful grouping.
+Forms are where interfaces lose people. Every extra field, unclear label or premature error costs completions; Baymard's checkout research finds the field count matters more than the number of steps, and that most checkouts could drop to about 8 fields from an average of 11.3.
 
 ## 1. Inspect before changing
 
@@ -40,7 +34,7 @@ Use native controls or proven accessible primitives beneath custom styling. Do n
 
 - Keep labels visible above or alongside controls; never rely on placeholder text as the label.
 - Group semantically related inputs in a shared surface with subtle dividers, not multiple competing boxes. Each individual input still needs its own accessible name and focus target.
-- For schedules, show each weekday as a compact row, with the actual time blocks and availability status. Empty days show “No availability specified” and a plus action; distinguish unspecified from explicitly unavailable.
+- For schedules, show each weekday as a compact row, with the actual time blocks and availability status. Empty days stay compact: a short status chip such as “Not set” and an add action, with the meaning explained once at the top, not repeated on every row. Distinguish unspecified from explicitly unavailable.
 - Use progressive disclosure for optional fields: an add button creates a row, existing rows support edit and remove, and users can add multiple time windows. Keep saved data visible; never hide required or invalid fields.
 - Example: Monday | [clock 08:00 → 16:00 | 8 h] [Available] [remove]; Tuesday | No entry [+ Add]. On mobile, stack the controls inside the day row without clipping.
 - Preserve overnight shifts, date boundaries, overlap checks, time zone rules, validation, and save semantics defined by the project. Derive durations from actual data, not visual examples.
@@ -48,13 +42,13 @@ Use native controls or proven accessible primitives beneath custom styling. Do n
 
 ## 4. Visual language
 
-Use existing semantic theme tokens first. Only use these defaults if the project has no equivalent:
+Use the project's semantic tokens first (see `visual-system.md` for building them). If you must invent field styling:
 
-- Dark surface hierarchy: page #17181C, card #22242A, field #2B2D35, hover #32343E, subtle border #41434D; light themes use equivalent light neutral tokens.
+- Fields sit one step away from their parent surface: slightly darker than the card in light themes, slightly lighter in dark themes, with a quiet border where contrast is low. Never black fields on a near-black card.
 - Field height: 40–44px by default, approximately 36–40px for deliberate dense desktop variants. Maintain generous touch areas (aim for 44px).
 - Field radius: 8–10px; horizontal padding: 12px; icons: 16–18px. Text inside inputs, selects and textareas: at least 16px on touch devices (e.g. `font-size: max(1rem, 1em)`), because iOS Safari zooms the page when a smaller field gets focus; 14px is fine for labels and for desktop-only dense views. Avoid tiny text, default high-contrast white outlines, overly rounded pills for every field, and black-on-black inputs.
 - Prefer soft filled surfaces with clear boundaries against the parent. Add a subtle outline if needed for contrast. Keep default borders quiet; show a distinct focus ring, not only a color change. Use roughly 150ms transitions and respect reduced motion.
-- Use the existing accent for selection and focus. If the project defines no accent, use royal blue (#4169E1) for selection/focus and mandarin orange (#FF7939) for primary commit actions. Adapt contrast and do not impose these colors on an existing brand.
+- Use the existing accent for selection and focus. Keep one color for "selected/focused" and, if the brand needs it, a stronger one for the primary commit action, so the two never compete.
 - Use semantic success, warning, error, and neutral indicators with readable text or icons; do not rely on color alone. Display units, values, placeholder, labels, and disabled states with distinct hierarchy.
 
 ## 5. Implement complete interaction states
@@ -75,10 +69,14 @@ Use existing semantic theme tokens first. Only use these defaults if the project
 - Auto-growing textareas: use `field-sizing: content` with `min-height` and `max-height`, and check browser support; where it is missing, keep a usable fixed height or the project's existing resize helper.
 - When Enter submits, ignore it while an input method is composing (`event.isComposing`), otherwise users typing Japanese, Chinese or Korean submit half-written text.
 
-## 6. Verify before completion
+### Long forms on phones
 
-- Run relevant tests, type checks, and builds using the existing project commands.
-- When a browser/preview is available, check populated and empty forms in both relevant themes at desktop and mobile widths (e.g. 360px). Check screenshot/layout, contrast, overflow, popovers, and alignment.
+- Put the first field to fill in on the first screen. A week overview, progress chart or explanation above it pushes the actual task out of view; keep such summaries to one line or move them below.
+- A sticky save bar is good for long forms: compact, solid background, showing what is unsaved or invalid, with page padding so it never covers the last field.
+
+## 6. Verify the form
+
+- Run the project's tests, type checks and build.
+- Check populated and empty forms in both themes at desktop and 360px: layout, contrast, overflow, popovers, alignment. `scripts/audit.js` flags unlabeled fields, small input text and small targets.
 - Exercise tab navigation, editing, validation, selection, add/remove rows, clearing values, and saving; verify data submitted to the existing backend remains compatible. Test overnight/date-range boundaries when relevant.
 - Verify common components remain consistent and that existing functionality is not lost. Fix problems found within scope; report what could not be visually or functionally verified.
-- Deliver working code, not just a description of a future redesign, when asked to implement. Briefly summarize changed patterns, reused components, and verification.
