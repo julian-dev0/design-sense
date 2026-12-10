@@ -86,7 +86,7 @@ Score each line from 1 to 5 against what a senior designer would expect for this
 | **Performance** | Few fonts, optimized images, no layout shift, no heavy effects? |
 | **Craft** | Details right at 100 % zoom: icon alignment, consistent radii and shadows, no orphans, no stray styles? |
 
-**Gate:** do not hand over while any area scores below 4, or while the first-impression answers in step 2 are wrong. Fix the lowest score first, render again, and re-score. Stop polishing when every area is at 4 or more and another round would only change taste, not quality.
+**Gate:** do not hand over while any area scores below 4, or while the first-impression answers in step 2 are wrong. Fix the lowest score first, render again, and re-score. Stop polishing when every area is at 4 or more and another round would only change taste, not quality. If an area is still below 4 after about three rounds, stop and hand over with that area named as open, with the reason. Never report it as passed.
 
 ## 7. Does it look AI-made?
 

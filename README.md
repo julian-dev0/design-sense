@@ -22,7 +22,7 @@ Models converge on the same safe defaults. Good designers don't: they start from
 4. **Builds a system first**: type scale, OKLCH color roles with light and dark themes, spacing scale, radii, shadows, motion tokens.
 5. **Builds complete**: every state (empty, loading, error, success, long content), accessible forms, purposeful motion, specific copy.
 6. **Avoids the AI look**: a reference of what gives generated design away (layout grammar, palettes, type, icons, motion, copy phrases) with what to do instead, plus a self-test.
-7. **Looks at its own work like a person**: renders screenshots on desktop and phone, answers first-impression questions as the intended visitor, walks through tasks as different people, breaks the layout with worst-case data (long names, zero items, "1 members"), runs a measurement script, and scores 12 areas. It does not hand over while any area scores below 4 of 5.
+7. **Looks at its own work like a person**: renders screenshots on desktop and phone, answers first-impression questions as the intended visitor, walks through tasks as different people, breaks the layout with worst-case data (long names, zero items, "1 members"), runs a measurement script, and scores 12 areas. It does not call a page done while any area scores below 4 of 5; after about three rounds it says what is still open.
 8. **Remembers the design**: offers to save brief and tokens to a `DESIGN.md`, so the next session continues the same look.
 
 The guidance is grounded in research on what people respond to: snap judgments in 50 ms, why simple and familiar layouts win first impressions, how people scan, why real photos beat stock, how speed and accessibility affect results. Sources are listed in `references/evidence.md`.
