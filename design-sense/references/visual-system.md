@@ -92,7 +92,7 @@ The background color sets the mood more than anything else on the page, so choos
   :root { color-scheme: light dark; --bg: light-dark(#fbfaf8, #121316); }
   ```
 
-  or redefine the tokens inside `@media (prefers-color-scheme: dark)` and a `[data-theme]` attribute for a manual switch.
+  or redefine the tokens inside `@media (prefers-color-scheme: dark)` and a `[data-theme]` attribute for a manual switch. In that case also set `color-scheme: dark` in the dark block, so scrollbars, date pickers and other native controls follow.
 
 ### Gradients, texture, effects
 

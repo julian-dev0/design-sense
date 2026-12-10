@@ -46,11 +46,28 @@ Pick the two or three people this design is for and do their task with them, ste
 
 Note every moment of hesitation, confusion or doubt. Those moments are the real design problems.
 
-## 4. Measure what can be measured
+## 4. Break it with real-world data
 
-Run `scripts/audit.js` in the rendered page (browser console, or `page.evaluate` in Playwright) at desktop and at 390 px width. It reports horizontal overflow, low text contrast, small input text, small touch targets, missing labels and alt text, missing `lang`, heading order, missing focus styles and missing reduced-motion handling. Fix every finding or justify it.
+Demo data is kind: short names, round counts, every field filled. Swap in the worst values a real user could plausibly produce, mixed across the first rows, then look again at 320 px and at 200 % zoom.
 
-## 5. Score it
+Try: a long double-barrelled name and a one-word one; a long email address with no spaces; a missing avatar, photo or optional field; zero items, exactly one item, and as many as the product realistically holds; a seven-digit amount; a button label 30 % longer, as in German.
+
+| What breaks | Fix |
+|---|---|
+| Long text pushes things off screen inside flex or grid | `min-width: 0` on the text column, `minmax(0, 1fr)` in grid |
+| An email or URL runs past the edge | `overflow-wrap: anywhere` |
+| Avatar or icon squashed, action button pushed out | `flex-shrink: 0` on the fixed-size parts |
+| Badge or button label wraps badly | `white-space: nowrap` on the badge; width from content, never fixed |
+| "1 members" | `Intl.PluralRules` or separate strings |
+| Digits jump or columns misalign | `font-variant-numeric: tabular-nums` |
+| `undefined`, `NaN`, a lone dash, an empty gap | Format with `Intl`, and leave out lines that have no value |
+| Cut-off text nobody can read in full | Wrap identifying text (names, titles); truncate only secondary text and offer the full value; shorten file names in the middle; never truncate amounts or dates |
+
+## 5. Measure what can be measured
+
+Run `scripts/audit.js` in the rendered page (browser console, or `page.evaluate` in Playwright) at desktop and at 390 px width. It reports horizontal overflow, low text contrast, small input text, small touch targets, missing labels and alt text, missing `lang`, heading order, missing focus styles, missing reduced-motion handling, disabled zoom, `transition: all`, dark pages without `color-scheme`, clickable `div`s and stock marketing phrases. Fix every finding or justify it.
+
+## 6. Score it
 
 Score each line from 1 to 5 against what a senior designer would expect for this type of surface:
 
@@ -71,11 +88,11 @@ Score each line from 1 to 5 against what a senior designer would expect for this
 
 **Gate:** do not hand over while any area scores below 4, or while the first-impression answers in step 2 are wrong. Fix the lowest score first, render again, and re-score. Stop polishing when every area is at 4 or more and another round would only change taste, not quality.
 
-## 6. Does it look AI-made?
+## 7. Does it look AI-made?
 
 Run the self-test at the end of `ai-tells.md`: the competitor-swap test, the tells count, the code and copy searches, and the "remember tomorrow" question. For each tell you find, decide: is it a deliberate choice for this brief? If not, replace it with something from the subject's own world. A design that reads as generated fails the gate, even with perfect scores elsewhere.
 
-## 7. Final pass
+## 8. Final pass
 
 - Remove one thing: the weakest decoration, the redundant line of copy, the extra border.
 - Check the page at 100 % zoom on a normal laptop width (1280-1440 px); this is where most people will see it.
@@ -86,7 +103,7 @@ Run the self-test at the end of `ai-tells.md`: the competitor-swap test, the tel
 
 When asked for a review or audit:
 
-1. Steps 1-5 as above.
+1. Steps 1-6 as above.
 2. Report findings ordered by impact on users, each with: where, what is wrong, why it matters (cite the principle or evidence briefly), and a concrete fix.
 3. Separate "broken" (bugs, accessibility failures) from "weak" (hierarchy, copy, consistency) and "taste" (alternatives that would also work).
 4. Mention what works well, so it is kept.

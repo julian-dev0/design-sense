@@ -13,6 +13,17 @@ Good reasons:
 
 Weak reasons: "it looks modern", making a page feel less empty, animating every section on scroll.
 
+## How often will people see it?
+
+The more often something happens, the less it may move.
+
+| Seen | Animate? |
+|---|---|
+| All day: keyboard shortcuts, command palette, switching rows or tabs by key | No |
+| Many times a day: hover, list navigation | Barely, under 150 ms |
+| Now and then: dialogs, drawers, toasts | Yes, standard timing |
+| Rarely: first run, finishing something big | This is where delight fits |
+
 ## Timing
 
 | Kind | Duration |
@@ -28,8 +39,7 @@ Weak reasons: "it looks modern", making a page feel less empty, animating every 
 
 ## Easing
 
-- **Entering / responding:** ease-out (fast start, gentle stop), e.g. `cubic-bezier(0.2, 0.8, 0.2, 1)`.
-- **Leaving:** ease-in, e.g. `cubic-bezier(0.4, 0, 1, 1)`.
+- **Entering, leaving, responding:** ease-out (fast start, gentle stop), e.g. `cubic-bezier(0.2, 0.8, 0.2, 1)`. Make exits shorter than entrances. Avoid ease-in in interfaces: its slow start reads as lag.
 - **Moving on screen:** ease-in-out, e.g. `cubic-bezier(0.65, 0, 0.35, 1)`.
 - **Springs** (slight overshoot) feel physical and playful; use them for playful directions and drag interactions, not for serious tools.
 - Avoid `linear` except for continuous loops like spinners and progress, and avoid the default `ease` everywhere.
@@ -40,6 +50,15 @@ Weak reasons: "it looks modern", making a page feel less empty, animating every 
 - One focal motion at a time. Several things animating at once compete.
 - Keep direction consistent: things come from where they live (a sidebar from the side, a toast from its corner).
 - Pick one orchestrated moment per page instead of scattered effects.
+
+## Details that make it feel right
+
+- **Press feedback:** buttons shrink slightly while pressed (`:active { transform: scale(0.97) }`).
+- **Never grow from nothing:** enter from about `scale(0.95)` plus `opacity: 0`, not from `scale(0)`.
+- **Popovers grow from their trigger** (set `transform-origin` toward it); dialogs stay centered.
+- **Tooltips:** delay the first one, show the neighbors instantly.
+- **Interruptible:** for things triggered rapidly (toasts, toggles) use transitions, which retarget midway; keyframe animations restart from zero.
+- **Name the properties:** `transition: transform 160ms, opacity 160ms`, never `transition: all`.
 
 ## Implementation
 

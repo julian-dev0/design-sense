@@ -169,6 +169,17 @@ Use a card when content is a self-contained, clickable or movable unit. Do not w
 
 Tabs for switching views of the same object, segmented controls for 2-4 options, breadcrumbs for deep hierarchies, pagination or "load more" for long lists. Current location always visible.
 
+## Browser details that get missed
+
+- **State in the URL:** filters, tabs, sorting and page number survive reload, back and sharing a link.
+- **Destructive actions** offer undo, or ask first.
+- **Dark themes:** set `color-scheme` so scrollbars and native controls match, give native `select` explicit text and background colors (Windows needs it), and set `<meta name="theme-color">` to the page background.
+- **Sticky headers:** `scroll-margin-top` on anchor targets, and make sure the header never covers the focused element.
+- **Dialogs and sheets:** `overscroll-behavior: contain`, so scrolling inside does not move the page behind.
+- **Notched phones:** pad full-bleed and bottom-fixed elements with `env(safe-area-inset-*)`.
+- **Gestures:** every swipe or drag also works with a tap and the keyboard.
+- **Moving content** that starts by itself and runs longer than 5 seconds gets a pause control.
+
 ## States
 
 Every screen and component has more states than the happy path. Design them, do not leave them to defaults:

@@ -3,7 +3,7 @@ name: design-sense
 description: Makes the agent work like a senior UI/UX and web designer. Use for any visual or interface work - building or redesigning websites, landing pages, web apps, dashboards, admin panels, docs, blogs, shops, portfolios, mobile screens, components and design systems; choosing fonts, colors, layout, spacing, imagery and motion; reviewing or polishing a UI that looks generic, cluttered, dated or "AI-made"; and every form task (inputs, date/time controls, scheduling editors, dropdowns, filters, settings, multi-select). Use it even when the user only says "build a page", "make it look good" or "improve the UI".
 license: MIT
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
 ---
 
 # Design Sense
@@ -22,7 +22,7 @@ Before touching pixels, answer in a few words:
 
 - **What** is it, and **who** uses it, on which device, how often, in what mood?
 - **The one job** of this screen. What should a visitor know, feel or do after 10 seconds?
-- **What exists already**: brand, design system, tokens, components, code conventions. Inspect them first, and treat them as the brief.
+- **What exists already**: brand, design system, tokens, components, code conventions, and a `DESIGN.md` or similar notes file. Inspect them first, and treat them as the brief.
 - **Real content**: the actual product name, prices, features, data, names. Invent realistic content if none is given, and never use lorem ipsum, "John Doe" or "Feature 1".
 
 If the brief is thin, make sensible assumptions, state them in one line and keep going. Ask only when a choice would change everything, such as the audience or the brand.
@@ -43,7 +43,7 @@ One product often has several surfaces. A tool's landing page is **Sell**, its s
 
 ### 3. Propose directions, let the user choose
 
-Derive the look from the subject, not from habit. Read `references/directions.md`, then offer the user **two or three clearly different directions** and wait for their choice before building. Choosing between concrete options is easy for people; describing taste from scratch is not.
+Derive the look from the subject, not from habit. Read `references/directions.md`. First note for yourself a few things from the subject's world (materials, colors, words, objects) and the three choices you would make on autopilot, so you can replace them. Then offer the user **two or three clearly different directions** and wait for their choice before building. Choosing between concrete options is easy for people; describing taste from scratch is not.
 
 Keep the proposal cheap: text only, no code, no mockups, about four lines per option:
 
@@ -75,7 +75,7 @@ Motion:     personality and the one moment that moves
 Signature:  the one memorable element
 ```
 
-Check it: would you have written this brief for any other project of this category? If yes, change the part that is generic. Two rules decide between "fitting" and "different":
+Check it before writing code: would you have written this brief for any other project of this category, or would a similar prompt have led you to the same place? If yes, change the part that is generic. Two rules decide between "fitting" and "different":
 
 1. **Fit comes first.** The design must feel right for the subject and its audience. A bakery or café should feel warm and inviting, a bank trustworthy, a festival loud. Never trade that feeling for novelty; a cold palette on a warm subject reads as a bank or a utility, and people notice.
 2. **Then make it specific.** Within the fitting mood, replace generic choices with ones taken from this subject: its real colors (the crust, the enamel sign, the shop awning), a typeface with the right character instead of the usual one, real content and details. The current agent house style (see "Generic tells") is a problem when it is used for everything; for a warm, crafted subject it may be the right mood, so keep the warmth and make the execution specific to this brand.
@@ -92,13 +92,15 @@ Use real content, every state (`references/patterns.md`) and the quality floor b
 
 ### 6. Look at it, critique, fix
 
-Render it and look at screenshots. Wide (about 1440 px) and narrow (390 px) at minimum, and light and dark if both exist. Open and look at every screenshot you took, not a sample. Run `scripts/audit.js` in the page for the measurable problems, and read every finding: fix it, or decide consciously that it does not apply. After your last change, render once more and look again; a fix you have not seen rendered is not verified. Then judge it with `references/critique.md`: squint test, first-5-seconds test, the AI-look self-test from `references/ai-tells.md`, rubric. Fix the biggest problem, then look again. Plan for at least two rounds; first drafts are never the best version.
+Render it and look at screenshots. Wide (about 1440 px) and narrow (390 px) at minimum, and light and dark if both exist. Open and look at every screenshot you took, not a sample. Run `scripts/audit.js` in the page for the measurable problems, and read every finding: fix it, or decide consciously that it does not apply. After your last change, render once more and look again; a fix you have not seen rendered is not verified. Then judge it with `references/critique.md`: squint test, first-5-seconds test, worst-case data, the AI-look self-test from `references/ai-tells.md`, rubric. Fix the biggest problem, then look again. Plan for two rounds, because first drafts are never the best version; after about three, stop and name what is still open and why.
 
 If you cannot render, walk through the checklist in `critique.md` against the code and say clearly what was not visually verified.
 
 ### 7. Hand over
 
 Summarize the direction in two or three sentences, the main decisions and why, and what you verified (widths, themes, audit results). Do not oversell. You are not done while an audit finding is unread or unexplained, or while your last change has not been rendered and looked at; finish those first instead of listing them as "not checked".
+
+After a new design or redesign inside a project, offer to save the brief, the tokens and the key component sizes to a `DESIGN.md`, so the next session continues the same design instead of inventing a new one.
 
 ## What matters most
 
@@ -159,7 +161,7 @@ Read only what the task needs.
 | `references/evidence.md` | You need to justify a choice, or want the research on what appeals to people |
 | `references/directions.md` | Step 3 for any new design or redesign: aesthetic directions and how to derive one |
 | `references/visual-system.md` | Building or fixing type, color, spacing, layout, radius, shadows, icons, imagery, dark mode |
-| `references/patterns.md` | Building a page or section: landing, dashboard, docs, shop, portfolio, mobile, components, states |
+| `references/patterns.md` | Building a page or section: landing, dashboard, docs, shop, portfolio, mobile, components, states, browser details |
 | `references/forms.md` | Any form, input, filter, settings page, date/time or scheduling control |
 | `references/motion.md` | Adding or reviewing animation and transitions |
 | `references/copy.md` | Writing headlines, buttons, labels, errors, empty states |
@@ -173,5 +175,6 @@ Read only what the task needs.
 - **Refining keeps the identity.** Keep brand, tokens, components, copy and behavior outside the requested scope. A local request does not authorize a redesign.
 - **Redesigning replaces the look, not the product.** Keep the content, functionality, data contracts and accessibility, and choose a new direction on purpose instead of polishing the old one halfway.
 - Reuse and improve shared components rather than styling one page in isolation.
+- For a control, take the first that works: the project's component, then the native HTML element, then an accessible headless primitive. Hand-build only when none fits, and then with full keyboard and focus behavior.
 - Respect the stack: use the project's framework, CSS approach and icon set. Do not add a UI library for something a few lines of CSS can do.
 - Never change data, validation, permissions or save behavior as a side effect of visual work.

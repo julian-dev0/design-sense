@@ -69,4 +69,6 @@ When real content is missing, write realistic content for the subject: plausible
 
 - Leave room: German and French text often runs 20-35 % longer than English.
 - Avoid text in images, concatenated strings and hard-coded plural forms.
+- Use the quotation marks of the page's language („so“ in German, “so” in English, « so » in French) and a real ellipsis (…).
+- Keep names with their units on one line with a non-breaking space (`10&nbsp;MB`), and mark brand names and code `translate="no"` so browser translation leaves them alone.
 - Support right-to-left layouts with logical CSS properties (`margin-inline-start` instead of `margin-left`).

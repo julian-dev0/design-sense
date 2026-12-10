@@ -22,7 +22,8 @@ Models converge on the same safe defaults. Good designers don't: they start from
 4. **Builds a system first**: type scale, OKLCH color roles with light and dark themes, spacing scale, radii, shadows, motion tokens.
 5. **Builds complete**: every state (empty, loading, error, success, long content), accessible forms, purposeful motion, specific copy.
 6. **Avoids the AI look**: a reference of what gives generated design away (layout grammar, palettes, type, icons, motion, copy phrases) with what to do instead, plus a self-test.
-7. **Looks at its own work like a person**: renders screenshots on desktop and phone, answers first-impression questions as the intended visitor, walks through tasks as different people, runs a measurement script, and scores 12 areas. It does not hand over while any area scores below 4 of 5.
+7. **Looks at its own work like a person**: renders screenshots on desktop and phone, answers first-impression questions as the intended visitor, walks through tasks as different people, breaks the layout with worst-case data (long names, zero items, "1 members"), runs a measurement script, and scores 12 areas. It does not hand over while any area scores below 4 of 5.
+8. **Remembers the design**: offers to save brief and tokens to a `DESIGN.md`, so the next session continues the same look.
 
 The guidance is grounded in research on what people respond to: snap judgments in 50 ms, why simple and familiar layouts win first impressions, how people scan, why real photos beat stock, how speed and accessibility affect results. Sources are listed in `references/evidence.md`.
 
@@ -42,7 +43,7 @@ design-sense/
     ai-tells.md               what makes design look AI-generated, what to do instead
     critique.md               the human-eye review loop and scoring rubric
   scripts/
-    audit.js                  measures a rendered page: overflow, contrast, labels, targets, headings, focus...
+    audit.js                  measures a rendered page: overflow, contrast, labels, targets, focus, zoom, stock phrases...
     contrast.mjs              contrast checker for hex, rgb and oklch colors (Node, no dependencies)
   agents/openai.yaml          display metadata for OpenAI-based agents
   assets/icon.svg
@@ -107,6 +108,18 @@ The skill was developed in five rounds of A/B tests in December 2026. In each ro
 - **What the tests changed.** An early version pushed so hard against the cream default that a bakery came out cold blue and lost the blind test ("looks like a bank"). The skill now puts fit to the subject before novelty. Tests also showed that examples in the skill prime agents to copy them, and that agents skip checks unless the skill insists, so the review gate is now explicit.
 
 These are small samples judged by AI reviewers, not a user study. Treat them as evidence that the process works, not as a guarantee for every page.
+
+The tests were run on version 2.0. The additions in 2.1 (worst-case data, motion and browser details, more audit checks) have not been A/B tested; the new audit checks were verified on sample pages and on the earlier test pages.
+
+## Inspired by
+
+Version 2.1 takes ideas, rewritten in this skill's own words, from other good design skills. They are worth a look:
+
+- [frontend-design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) by Anthropic: newer generic tells, checking the plan before building.
+- [Emil Kowalski's skills](https://github.com/emilkowalski/skills): motion details, breaking UI with worst-case data.
+- [interface-design](https://github.com/Dammyjay93/interface-design): saving the design for later sessions, tests for default choices.
+- [Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines) by Vercel: browser details that get missed.
+- [taste-skill](https://github.com/Leonxlnx/taste-skill): checking copy by script.
 
 ## Limits
 

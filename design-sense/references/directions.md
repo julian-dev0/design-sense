@@ -100,7 +100,7 @@ Feels like a precise tool for experts: honest, information-dense, fast.
 
 - **Fits:** developer tools, APIs, infrastructure, security, scientific and engineering software, hardware.
 - **Type:** neutral grotesque plus a good monospace for code and data: IBM Plex Sans / Plex Mono, Archivo / JetBrains Mono, Familjen Grotesk / DM Mono, Red Hat Text / Red Hat Mono, Chivo / Chivo Mono (more character). Use tabular numbers.
-- **Color:** either dark (charcoal, not pure black) or crisp light; one functional accent (green, amber, cyan) plus syntax-highlight colors. Example dark: bg `#0E1012`, surface `#16191D`, text `#E6E8EB`, muted `#8A9099`, accent `#3DDC97` (dark text on accent fills).
+- **Color:** either dark (charcoal, not pure black) or crisp light; one functional accent taken from the product (amber, cyan, coral) plus syntax-highlight colors. Near-black with acid green is the reflex version. Example dark: bg `#131920`, surface `#1B232C`, text `#E6E8EB`, muted `#93A0AD`, accent `#F2A93B` (dark text on accent fills).
 - **Layout:** grids that show structure, code samples next to explanations, tables, keyboard shortcuts, terminal or diagram heroes.
 - **Shape:** small radii, thin borders, subtle grid lines or dot patterns.
 - **Imagery:** real code, real terminal output, architecture diagrams, product UI. Not abstract 3D blobs.

@@ -22,6 +22,7 @@ People now recognize generated interfaces within seconds, and the recognition co
 | Three identical cards with an icon in a rounded square, title, two lines | Alternating rows with real visuals, one annotated screenshot, a comparison, a list with bold leads; cards only when content is a set of equal items |
 | Bento grid with arbitrary tile sizes | Tile size follows importance, every tile shows something real, or no bento |
 | Everything visible at once (table next to form next to export panel) | Progressive disclosure: show what this step needs |
+| The stock hero: one huge number, a small label, a row of three stats, a gradient accent | Open with the thing most typical of this subject: the product, the place, the timetable, a working demo |
 
 ### Visual surface
 
@@ -31,7 +32,8 @@ People now recognize generated interfaces within seconds, and the recognition co
 | Default framework palettes (Tailwind indigo-500/600, slate, zinc; shadcn defaults) | A palette derived from the brand or subject, defined as your own tokens; remove default palette classes so they cannot creep back |
 | `rounded-2xl` + `shadow-lg` on every card; glassmorphism panels | One shape vocabulary chosen for the direction: maybe square with borders, maybe soft without shadows; shadows only for things that float |
 | Thin colored left border on panels and callouts as decoration | Only where it encodes something (a status, a quote); otherwise drop it |
-| Dark mode with neon accent as the default look | Light or dark chosen for the audience and context |
+| Dark mode with neon accent as the default look, typically near-black with one acid green or vermilion | Light or dark chosen for the audience and context |
+| The fake newspaper: hairline rules everywhere, square corners, dense columns, on something that is not for reading | Structure that follows the content; editorial devices only for editorial content |
 | The 2026 version: cream or paper background, high-contrast serif, forest green or terracotta, one italic word in the headline, tracked all-caps eyebrow labels | Fine for warm, crafted subjects when executed specifically; elsewhere a reflex. Decide background, type genre and accent per subject |
 
 ### Typography
@@ -42,6 +44,7 @@ People now recognize generated interfaces within seconds, and the recognition co
 | One word of the headline in italic, gradient or accent color | Let the whole headline carry the weight, or emphasize the word that actually matters in the sentence, rarely |
 | Small all-caps tracked labels above every heading ("FEATURES", "HOW IT WORKS") | Headings that say something on their own; labels only where they classify |
 | Numbering 01/02/03 on things that are not steps | Numbers only for real sequences |
+| Labels built as "WORD — fragment" | A normal sentence or a plain heading |
 | Monospace meta lines with middle dots ("v2.4 · MIT · 2k stars") everywhere | Plain text, or a real data display where data matters |
 
 ### Icons and imagery
@@ -99,4 +102,5 @@ Before handing over, check:
 2. Count the tells from the tables above. More than two that are not deliberate choices: fix them.
 3. Search the code for defaults: framework palette classes (`indigo-`, `violet-`, `purple-`), `rounded-2xl`/`rounded-3xl` everywhere, `bg-gradient-to-`, `backdrop-blur` on content panels.
 4. Search the copy for the buzzwords above, and for em dashes and triplets.
-5. Is there at least one element a visitor would remember tomorrow, and does it come from the subject?
+5. Is there at least one element a visitor would remember tomorrow, and does it come from the subject? Point to where it shows up on the page; "the overall feel" does not count.
+6. Read only your CSS variable and class names. Could someone guess the subject (`--crust`, `--flour`), or could they belong to any project?

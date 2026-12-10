@@ -210,7 +210,41 @@
     scrollTo(0, prev);
   }
 
-  // 11. Fonts
+  // 11. Zoom, theme, motion and markup habits
+  const viewportMeta = document.querySelector('meta[name="viewport"]')?.getAttribute("content") || "";
+  const maxScale = viewportMeta.match(/maximum-scale\s*=\s*([\d.]+)/i);
+  if (/user-scalable\s*=\s*(no|0)\b/i.test(viewportMeta) || (maxScale && parseFloat(maxScale[1]) < 2))
+    add("error", "zoom", "Viewport meta blocks pinch zoom; remove user-scalable=no and maximum-scale");
+
+  const pageBg = background(document.body);
+  const scheme = getComputedStyle(document.documentElement).colorScheme;
+  if (pageBg && lum(pageBg) < 0.1 && !/dark/.test(scheme) && !document.querySelector('meta[name="color-scheme"][content*="dark"]'))
+    add("warning", "color-scheme", "Dark page without color-scheme: dark; scrollbars and native controls stay light");
+
+  const transitionAll = [...document.body.querySelectorAll("*")].filter((el) => {
+    const st = getComputedStyle(el);
+    const durations = st.transitionDuration.split(",").map(parseFloat);
+    return st.transitionProperty.split(",").some((p, i) => p.trim() === "all" && durations[i % durations.length] >= 0.05);
+  });
+  if (transitionAll.length)
+    add("warning", "transition-all", `${transitionAll.length} elements use "transition: all"; name the properties`, transitionAll[0]);
+
+  const fakeButtons = [...document.querySelectorAll("div[onclick], span[onclick], li[onclick]")]
+    .filter((el) => visible(el) && !el.getAttribute("role") && !el.hasAttribute("tabindex"));
+  if (fakeButtons.length)
+    add("error", "semantics", `${fakeButtons.length} clickable elements are not buttons or links and cannot be used by keyboard`, fakeButtons[0]);
+
+  // 12. Stock phrases that make copy read as generated
+  const pageText = document.body.innerText || "";
+  const stock = pageText.match(/\b(unlock your|elevate your|empower(s|ing)?|seamless(ly)?|streamline[ds]?|cutting-edge|next-generation|revolutioni[sz]e[ds]?|supercharge[ds]?|game-chang(er|ing)|in today's fast-paced|ready to get started)\b/gi);
+  if (stock)
+    add("warning", "copy", `Stock phrases: ${[...new Set(stock.map((s) => s.toLowerCase()))].slice(0, 6).join(", ")}; say something specific`);
+  const words = pageText.split(/\s+/).filter(Boolean).length;
+  const emDashes = (pageText.match(/\S ?— ?(?=\S)/g) || []).length;
+  if (emDashes >= 4 && emDashes / words > 0.01)
+    add("warning", "copy", `${emDashes} em dashes in ${words} words; vary the punctuation`);
+
+  // 13. Fonts
   const faces = new Set();
   document.fonts.forEach((f) => { if (f.status === "loaded") faces.add(`${f.family} ${f.weight} ${f.style}`); });
   if (faces.size > 6) add("info", "fonts", `${faces.size} font faces loaded; fewer files load faster`);
