@@ -98,6 +98,8 @@ The background color sets the mood more than anything else on the page, so choos
 
 Use gradients when they mean something: light, sky, material, a brand's identity. Subtle noise or paper texture can add warmth. Glassmorphism, glows and heavy blur are expensive to render, often hurt contrast, and are among the most recognizable template tells; use them only when the direction calls for it.
 
+Interpolate gradients in OKLCH, `linear-gradient(90deg in oklch, blue, orange)`, so the middle does not turn grey. It travels through the hues in between (blue to orange passes pink), so look at the result.
+
 ## Spacing
 
 - **One scale, based on 4 px:** 4, 8, 12, 16, 24, 32, 48, 64, 96, 128. Use only these values.
@@ -120,6 +122,7 @@ Use gradients when they mean something: light, sky, material, a brand's identity
 - **Radius scale:** for example 4, 8, 12, 20 px and full (pills). Small elements get small radii, large containers larger ones. Nested elements: inner radius = outer radius minus the padding between them, so corners look concentric.
 - **Consistent shape language.** Decide: soft or sharp, borders or shadows. Mixing randomly is a common amateur tell.
 - **Borders vs. shadows.** Borders separate flat areas cheaply and work well in dense UI. Shadows imply elevation: use them for things that float (menus, dialogs, dragged items), not for every card.
+- **Alpha borders.** For dividers and card edges prefer a translucent color such as `rgb(0 0 0 / 0.12)` (white alpha on dark surfaces) over a solid hex, so it blends into any background. Input and control boundaries still need 3:1.
 - **Better shadows:** layer a tight dark shadow with a wide soft one, tint them with the background hue, keep them low-opacity, and keep the light source consistent (light from above).
 
   ```css
@@ -132,6 +135,7 @@ Use gradients when they mean something: light, sky, material, a brand's identity
 
 - One icon family per product, one stroke width, one corner style. Mixing filled and outlined icons without meaning looks careless.
 - Size icons to the text they accompany (16-20 px next to body text) and align them optically.
+- Match the icon stroke to the text weight beside it: a hairline icon next to bold text looks weak. Choose the one family width to suit the text icons usually sit beside.
 - Icons support labels; they rarely replace them. Icon-only buttons need an accessible name and, usually, a tooltip.
 - Do not put an icon on every heading or list item by reflex. Use icons where they speed up recognition (navigation, actions, status).
 - Use inline SVG or a well-maintained set (Lucide, Phosphor, Heroicons, Material Symbols, Tabler). Never use emoji as interface icons.
@@ -140,6 +144,7 @@ Use gradients when they mean something: light, sky, material, a brand's identity
 
 - **Real over stock.** Real product, real people, real places. If none exist, use typography, illustration, diagrams or abstract brand graphics.
 - **One treatment.** Consistent crop ratios, color grading, corner radius and framing across all images.
+- **Product shots on white** over a light tinted surface: `mix-blend-mode: multiply` makes the white disappear. It also tints the product slightly and does not work on dark surfaces; use a cutout there.
 - **Composition.** Leave space for text where images carry overlays, and ensure text over images keeps 4.5:1 contrast (scrim, gradient overlay or a solid panel).
 - **Product UI screenshots** should show realistic, tidy data and be cropped to the relevant part. A framed browser window is optional.
 - **Performance:** `width`/`height` or `aspect-ratio`, `srcset`/`sizes`, AVIF or WebP, `loading="lazy"` below the fold, `fetchpriority="high"` on the hero image.

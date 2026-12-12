@@ -44,6 +44,41 @@ The more often something happens, the less it may move.
 - **Springs** (slight overshoot) feel physical and playful; use them for playful directions and drag interactions, not for serious tools.
 - Avoid `linear` except for continuous loops like spinners and progress, and avoid the default `ease` everywhere.
 
+## Micro-interaction menu
+
+The small transitions that generated UI skips unless someone asks. It is a menu, not a checklist: take what explains a change on this surface, and check "How often will people see it?" first. The detail in the second column is what makes each one feel crafted.
+
+| Interaction | The craft detail |
+|---|---|
+| **Frequent** (keep it barely there) | |
+| Icon swap (play/pause) | Old and new icon cross over with a little scale; the outgoing one blurs (`blur(4px)`) as it fades |
+| Checkbox check | The tick draws itself (`stroke-dashoffset`) |
+| "Learn more" hover | The chevron opens up and moves away from the label |
+| Avatar group hover | The neighbors lift a little too, less than the hovered one |
+| Card stack hover | Cards fan out with a small spring overshoot |
+| **Now and then** | |
+| Text state swap ("processing" to "completed") | Soft blur crossfade instead of a hard replace |
+| Number change | Digits pop in one after another, not the whole number at once |
+| Error shake | Each swing is smaller than the one before; red border and message stay |
+| Input clear | The words dissolve one by one, each leaving a faint shadow |
+| Skeleton to content | Blurred crossfade, no hard jump, same geometry |
+| Text reveal | The second line trails the first |
+| Waiting text ("Searching the web") | A soft-edged highlight sweeps across the letters |
+| AI or media placeholder | A shifting color glow along the edges instead of a grey sweep |
+| Dropdown from a button | The button morphs into the menu |
+| Toast | Leaves faster than it arrives |
+| Plus button to actions | Liquid stretch as the actions split off (gooey filter) |
+| **Rare** (delight fits) | |
+| Success check | Arrives out of a heavy blur |
+| Like button | Particles scatter around the icon |
+| Publish or finish | Confetti bursts and lands on the button |
+| **Sell and Show only** | |
+| 3D tilt on a card or product | A glare follows the cursor |
+
+Timing, easing, stagger and origin follow the sections above. Springs and particles belong to playful directions, not serious tools. Keep blur and goo filters on small elements. Hover effects need `@media (hover: hover)`, and the information must not depend on them. With reduced motion, drop tilt, shake, particles and confetti, and replace blur and movement with a quick fade.
+
+Collected from a TikTok by @charles.unemployed (inspired by Jakub Antalik), December 2026.
+
 ## Choreography
 
 - Related elements move together; stagger lists by 20-50 ms per item and cap the total (stagger the first 6-8 items, show the rest at once).

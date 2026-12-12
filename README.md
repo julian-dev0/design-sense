@@ -109,7 +109,7 @@ The skill was developed in five rounds of A/B tests in December 2026. In each ro
 
 These are small samples judged by AI reviewers, not a user study. Treat them as evidence that the process works, not as a guarantee for every page.
 
-The tests were run on version 2.0. The additions in 2.1 (worst-case data, motion and browser details, more audit checks) have not been A/B tested; the new audit checks were verified on sample pages and on the earlier test pages.
+The tests were run on version 2.0. The additions in 2.1 (worst-case data, motion and browser details, more audit checks) have not been A/B tested; the new audit checks were verified on sample pages and on the earlier test pages. The micro-interaction menu and CSS rules added in 2.2 have not been tested at all.
 
 ## Inspired by
 
@@ -120,6 +120,8 @@ Version 2.1 takes ideas, rewritten in this skill's own words, from other good de
 - [interface-design](https://github.com/Dammyjay93/interface-design): saving the design for later sessions, tests for default choices.
 - [Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines) by Vercel: browser details that get missed.
 - [taste-skill](https://github.com/Leonxlnx/taste-skill): checking copy by script.
+
+Version 2.2 adds a micro-interaction menu and a few CSS rules, rewritten from two TikToks by @charles.unemployed (the transitions video credits Jakub Antalik).
 
 ## Limits
 
