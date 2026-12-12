@@ -174,9 +174,12 @@ Tabs for switching views of the same object, segmented controls for 2-4 options,
 - **State in the URL:** filters, tabs, sorting and page number survive reload, back and sharing a link.
 - **Destructive actions** offer undo, or ask first.
 - **Dark themes:** set `color-scheme` so scrollbars and native controls match, give native `select` explicit text and background colors (Windows needs it), and set `<meta name="theme-color">` to the page background.
-- **Full-height sections:** `100vh` is taller than the visible area on mobile while the browser toolbar shows. Use `min-height: 100dvh`, or `100svh` if the resizing while scrolling disturbs.
+- **Full-height sections:** `100vh` is taller than the visible area on mobile while the browser toolbar shows. Use `min-height: 100svh` for heroes and full screens, so nothing moves when the address bar hides; use `100dvh` only where the box must follow the visible area, such as an app shell.
 - **Carousels and scroll rows:** fade the edges with `mask-image: linear-gradient(90deg, transparent, black 15% 85%, transparent)`, which works on any background. Keep focused items and the first and last card fully readable.
 - **Sticky headers:** `scroll-margin-top` on anchor targets, and make sure the header never covers the focused element.
+- **Highlights stick out, text stays put:** an active or hover background extends beyond the text column (negative `margin-inline` with matching `padding-inline`), so the active row does not jump sideways.
+- **Fading overlaps** (avatar stacks, layered shapes): put `opacity` on the group, not on each item, or the overlaps show through.
+- **Before publishing:** a real `title` and meta description, a favicon, and `og:title`, `og:description`, `og:image` (absolute URL, about 1200 x 630). Search results and chat previews show these, so no framework defaults like "Create Next App".
 - **Dialogs and sheets:** `overscroll-behavior: contain`, so scrolling inside does not move the page behind.
 - **Notched phones:** pad full-bleed and bottom-fixed elements with `env(safe-area-inset-*)`.
 - **Gestures:** every swipe or drag also works with a tap and the keyboard.

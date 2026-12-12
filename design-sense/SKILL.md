@@ -3,7 +3,7 @@ name: design-sense
 description: Makes the agent work like a senior UI/UX and web designer. Use for any visual or interface work - building or redesigning websites, landing pages, web apps, dashboards, admin panels, docs, blogs, shops, portfolios, mobile screens, components and design systems; choosing fonts, colors, layout, spacing, imagery and motion; reviewing or polishing a UI that looks generic, cluttered, dated or "AI-made"; and every form task (inputs, date/time controls, scheduling editors, dropdowns, filters, settings, multi-select). Use it even when the user only says "build a page", "make it look good" or "improve the UI".
 license: MIT
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
 ---
 
 # Design Sense

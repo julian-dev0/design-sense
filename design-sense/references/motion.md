@@ -98,6 +98,7 @@ Collected from a TikTok by @charles.unemployed (inspired by Jakub Antalik), Dece
 ## Implementation
 
 - Animate `transform` and `opacity`; avoid animating `width`, `height`, `top`, `left`, `box-shadow` or filters on large areas. For height changes, newer CSS supports `interpolate-size: allow-keywords` with `height: auto`; otherwise use `grid-template-rows: 0fr` to `1fr`.
+- Frame-based motion (sprites, `steps()`, video, canvas) runs at 24 fps or more; below that it looks choppy.
 - Entry animations for elements that appear: `@starting-style` with transitions; for page and state transitions, the View Transitions API.
 - Scroll-driven animations (`animation-timeline: view()`) run off the main thread; use them sparingly and with a fallback that shows content without animation.
 - Avoid animation libraries for simple effects; CSS covers most needs.

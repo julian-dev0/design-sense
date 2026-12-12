@@ -39,6 +39,9 @@ Keep a `rem` part in every `clamp()` so browser zoom still works.
 - **Measure:** 60-75 characters for body (`max-width: 65ch`). Never full-width paragraphs on desktop.
 - **Weight for hierarchy:** combine size with weight and color. A 600 weight heading at a modest size often looks more refined than a huge 400 heading.
 - **Numbers:** `font-variant-numeric: tabular-nums` in tables, prices and timers so digits align.
+- **Codes and IDs:** `font-variant-numeric: slashed-zero` (or a font that marks the zero), so nobody mixes up 0 and O.
+- **Small text is never thin.** Hairline and light weights break up at small sizes; use 400 or more for body text and labels.
+- **Hanging quotes.** Let the opening quote mark of a large quote hang outside the text edge, so every line starts on one line: `hanging-punctuation: first` (Safari only), elsewhere a negative `text-indent` tuned to the font.
 - **Rag and breaks:** `text-wrap: balance` on headings, `text-wrap: pretty` on paragraphs. Avoid orphans in headlines by editing the copy.
 - **Alignment:** left-align body text. Center only short blocks (a hero line, a short CTA). Never justify on the web without hyphenation.
 - **Emphasis:** one emphasis method at a time. Bold or color, not bold, italic, underlined and colored at once.
@@ -75,6 +78,7 @@ The background color sets the mood more than anything else on the page, so choos
    ```
 
 3. **Tint the neutrals.** Give greys a tiny amount of the brand hue (chroma 0.005-0.02). Pure greys next to a colored brand look dead; tinted ones look designed.
+   Use that one hue for every grey: text, borders, surfaces and buttons. Warm and cool greys mixed on one page are a common AI tell.
 4. **Proportions.** Neutrals carry most of the surface; the accent covers a small share and marks what matters. The 60-30-10 idea (dominant, secondary, accent) is a useful rough guide, not a rule.
 5. **Semantic colors** get their own hues: green for success, amber for warning, red for danger, blue for info. Adjust their lightness so they fit the palette and pass contrast; never rely on color alone (add icons or text).
 6. **Check contrast** with `scripts/contrast.mjs`: body text at least 4.5:1, large text (24 px, or 19 px bold) and UI boundaries at least 3:1. Aim higher for long reading. APCA is a newer, perception-based model that is useful for tuning, but WCAG 2 ratios are still the compliance standard.
@@ -99,6 +103,8 @@ The background color sets the mood more than anything else on the page, so choos
 Use gradients when they mean something: light, sky, material, a brand's identity. Subtle noise or paper texture can add warmth. Glassmorphism, glows and heavy blur are expensive to render, often hurt contrast, and are among the most recognizable template tells; use them only when the direction calls for it.
 
 Interpolate gradients in OKLCH, `linear-gradient(90deg in oklch, blue, orange)`, so the middle does not turn grey. It travels through the hues in between (blue to orange passes pink), so look at the result.
+
+Ease fades and scrims: a two-stop fade to `transparent` leaves a visible edge where it ends. Add a few intermediate stops that follow an ease curve.
 
 ## Spacing
 
