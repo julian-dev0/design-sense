@@ -109,7 +109,7 @@ The skill was developed in five rounds of A/B tests in December 2026. In each ro
 
 These are small samples judged by AI reviewers, not a user study. Treat them as evidence that the process works, not as a guarantee for every page.
 
-The tests were run on version 2.0. The additions in 2.1 (worst-case data, motion and browser details, more audit checks) have not been A/B tested; the new audit checks were verified on sample pages and on the earlier test pages. The micro-interaction menu and CSS rules added in 2.2 and 2.3 have not been tested at all.
+The tests were run on version 2.0. The additions in 2.1 (worst-case data, motion and browser details, more audit checks) have not been A/B tested; the new audit checks were verified on sample pages and on the earlier test pages. The guidance added in 2.2 through 2.4 has not been tested in an implementation.
 
 ## Inspired by
 
@@ -122,6 +122,12 @@ Version 2.1 takes ideas, rewritten in this skill's own words, from other good de
 - [taste-skill](https://github.com/Leonxlnx/taste-skill): checking copy by script.
 
 Version 2.2 adds a micro-interaction menu and a few CSS rules, rewritten from two TikToks by @charles.unemployed (the transitions video credits Jakub Antalik). Version 2.3 adds polish rules from a third one.
+
+Version 2.4 draws on five clips.
+
+- Paywall design by [@charles.unemployed](https://www.tiktok.com/@charles.unemployed/video/7717035465089518869) and [@timbuildingapps](https://www.tiktok.com/@timbuildingapps/video/7709217454983073057).
+- [Brand palette examples by @paulxwieg](https://www.tiktok.com/@paulxwieg/video/7718408390480809249).
+- Animation [techniques](https://www.tiktok.com/@charles.unemployed/video/7709207277240159494) and [UX principles](https://www.tiktok.com/@charles.unemployed/video/7707328302939163956) from @charles.unemployed.
 
 ## Limits
 

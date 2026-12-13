@@ -64,6 +64,7 @@ Use the project's semantic tokens first (see `visual-system.md` for building the
 - Set `autocomplete` to the specific token (`email`, `current-password`, `new-password`, `one-time-code`, `street-address`, `postal-code`, `cc-number`). Use `inputmode` for the on-screen keyboard and `enterkeyhint` for the Enter key label.
 - Do not use `type="number"` for codes, postal codes, phone or card numbers: it drops leading zeros and changes the value on scroll. Use `type="text"` with `inputmode="numeric"`.
 - Keep one value in one field. Do not split codes or phone numbers into auto-advancing boxes, and never block paste or password managers.
+- Accept common harmless variations where the data format permits them, such as spaces in a pasted numeric code. Normalize to the expected format at validation and preserve exact values for fields such as passwords.
 - Show errors after the user has finished with a field or tried to submit, not while they are still typing for the first time. Prefer `:user-invalid` over `:invalid`, and keep `aria-invalid` in sync because CSS does not set it.
 - Do not disable the submit button to enforce validation; let the user submit and point to what is wrong. Disabling it while a valid submission is in flight is fine.
 - Auto-growing textareas: use `field-sizing: content` with `min-height` and `max-height`, and check browser support; where it is missing, keep a usable fixed height or the project's existing resize helper.

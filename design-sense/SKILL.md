@@ -3,7 +3,7 @@ name: design-sense
 description: Makes the agent work like a senior UI/UX and web designer. Use for any visual or interface work - building or redesigning websites, landing pages, web apps, dashboards, admin panels, docs, blogs, shops, portfolios, mobile screens, components and design systems; choosing fonts, colors, layout, spacing, imagery and motion; reviewing or polishing a UI that looks generic, cluttered, dated or "AI-made"; and every form task (inputs, date/time controls, scheduling editors, dropdowns, filters, settings, multi-select). Use it even when the user only says "build a page", "make it look good" or "improve the UI".
 license: MIT
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
 ---
 
 # Design Sense
@@ -161,7 +161,7 @@ Read only what the task needs.
 | `references/evidence.md` | You need to justify a choice, or want the research on what appeals to people |
 | `references/directions.md` | Step 3 for any new design or redesign: aesthetic directions and how to derive one |
 | `references/visual-system.md` | Building or fixing type, color, spacing, layout, radius, shadows, icons, imagery, dark mode |
-| `references/patterns.md` | Building a page or section: landing, dashboard, docs, shop, portfolio, mobile, components, states, browser details |
+| `references/patterns.md` | Building a page or section: landing, pricing and subscriptions, dashboard, docs, shop, portfolio, mobile, components, states, browser details |
 | `references/forms.md` | Any form, input, filter, settings page, date/time or scheduling control |
 | `references/motion.md` | Adding or reviewing animation and transitions, or picking a micro-interaction |
 | `references/copy.md` | Writing headlines, buttons, labels, errors, empty states |

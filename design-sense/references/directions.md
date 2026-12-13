@@ -32,6 +32,8 @@ Every direction is a position on these dials. Writing them down prevents the "de
 
 Choose deliberately. A "Work" surface usually sits at dense, quiet, consistent. A "Sell" or "Show" surface can push one or two dials to an extreme.
 
+Once a direction is chosen, try the palette, typography and imagery together on a small brand board if the brief includes identity work. Use a representative screen and one other real application, such as a sign or package. Compare the base palette with and without a saturated accent, and give the accent a clear role on each surface. Check contrast where it carries text or controls.
+
 ## 3. Starting points
 
 Font names are free families on Google Fonts unless noted. Each direction lists several options: pick by fit, and do not reach for the first option every time.

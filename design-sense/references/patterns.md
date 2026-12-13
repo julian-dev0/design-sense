@@ -59,6 +59,16 @@ Lead with the outcome, then the feature: "Swap shifts without calling the manage
 - A comparison table below for details; an FAQ about billing, cancellation and trials.
 - Same button wording per plan type ("Start free trial", "Contact sales").
 
+#### In-app subscriptions
+
+- Offer an optional upgrade at a point where its benefit makes sense, such as after the first useful result. Keep the dismissal easy to find and preserve the free path.
+- Beside the main action, show what is due today, the amount charged per billing period and whether the plan renews. Give the billed total more weight than any weekly or monthly equivalent. Keep plan selection and the selected term clear.
+- A short trial timeline can show when access starts, when cancellation avoids the first charge, and when and how much the user will pay. Use the actual localized amounts and dates. Mention a reminder only if the product sends it, and give users a clear way to manage or cancel the subscription.
+- On a long paywall, consider a compact sticky action with its billing summary. Check that the bar leaves the last item and keyboard focus fully visible. Use relevant, verified reviews near the decision if they address a real objection.
+- If the product already runs experiments, compare one meaningful change at a time and check trial cancellations and refunds alongside sign-ups.
+
+For app-store purchases, consult [Apple's subscription guidance](https://developer.apple.com/app-store/subscriptions/) and [Google Play's subscription policy](https://support.google.com/googleplay/android-developer/answer/9900533/).
+
 ### FAQ and final call to action
 
 - FAQ answers real objections (price, security, migration, cancellation) in two or three sentences each. Use `details`/`summary` for native accordions.
@@ -143,6 +153,7 @@ Bakeries, cafés, restaurants, shops, salons, practices, studios. Most visitors 
 - Hierarchy: one **primary** (filled accent) per view, **secondary** (outlined or tinted), **tertiary** (text-only), **destructive** (danger color, usually secondary style until confirmation).
 - Height 40-48 px (36 px in dense desktop UI), horizontal padding about 1.5-2x the height's half, label in sentence case with a verb ("Save changes", "Book a table").
 - States: hover, active (pressed), focus-visible, disabled (and why it is disabled, if not obvious), loading (keep width, show spinner, prevent double submit).
+- For a small icon button, make the button's hit area larger than its glyph with padding. Keep adjacent hit areas separate.
 
 ### Links
 
@@ -167,7 +178,7 @@ Use a card when content is a self-contained, clickable or movable unit. Do not w
 
 ### Navigation patterns
 
-Tabs for switching views of the same object, segmented controls for 2-4 options, breadcrumbs for deep hierarchies, pagination or "load more" for long lists. Current location always visible.
+Tabs for switching views of the same object, segmented controls for 2-4 options, breadcrumbs for deep hierarchies, pagination or "load more" for long lists. Current location always visible. When a later step depends on a previous choice, show that choice and let users go back to edit it.
 
 ## Browser details that get missed
 

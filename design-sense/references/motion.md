@@ -41,7 +41,7 @@ The more often something happens, the less it may move.
 
 - **Entering, leaving, responding:** ease-out (fast start, gentle stop), e.g. `cubic-bezier(0.2, 0.8, 0.2, 1)`. Make exits shorter than entrances. Avoid ease-in in interfaces: its slow start reads as lag.
 - **Moving on screen:** ease-in-out, e.g. `cubic-bezier(0.65, 0, 0.35, 1)`.
-- **Springs** (slight overshoot) feel physical and playful; use them for playful directions and drag interactions, not for serious tools.
+- **Springs** can make direct manipulation feel continuous. Use little or no bounce for utilitarian controls and save noticeable overshoot for playful moments.
 - Avoid `linear` except for continuous loops like spinners and progress, and avoid the default `ease` everywhere.
 
 ## Micro-interaction menu
@@ -59,7 +59,7 @@ The small transitions that generated UI skips unless someone asks. It is a menu,
 | **Now and then** | |
 | Text state swap ("processing" to "completed") | Soft blur crossfade instead of a hard replace |
 | Number change | Digits pop in one after another, not the whole number at once |
-| Error shake | Each swing is smaller than the one before; red border and message stay |
+| Error shake | A brief shake with diminishing swings can draw attention on submit. Keep the inline error visible and skip the shake with reduced motion. |
 | Input clear | The words dissolve one by one, each leaving a faint shadow |
 | Skeleton to content | Blurred crossfade, no hard jump, same geometry |
 | Text reveal | The second line trails the first |
@@ -75,7 +75,7 @@ The small transitions that generated UI skips unless someone asks. It is a menu,
 | **Sell and Show only** | |
 | 3D tilt on a card or product | A glare follows the cursor |
 
-Timing, easing, stagger and origin follow the sections above. Springs and particles belong to playful directions, not serious tools. Keep blur and goo filters on small elements. Hover effects need `@media (hover: hover)`, and the information must not depend on them. With reduced motion, drop tilt, shake, particles and confetti, and replace blur and movement with a quick fade.
+Timing, easing, stagger and origin follow the sections above. Visible bounce and particles belong to playful directions. Keep blur and goo filters on small elements. Hover effects need `@media (hover: hover)`, and the information must not depend on them. With reduced motion, drop tilt, shake, particles and confetti, and replace blur and movement with a quick fade.
 
 Collected from a TikTok by @charles.unemployed (inspired by Jakub Antalik), December 2026.
 
@@ -85,19 +85,24 @@ Collected from a TikTok by @charles.unemployed (inspired by Jakub Antalik), Dece
 - One focal motion at a time. Several things animating at once compete.
 - Keep direction consistent: things come from where they live (a sidebar from the side, a toast from its corner).
 - Pick one orchestrated moment per page instead of scattered effects.
+- For a stepper, short slides can show progress. Bring the next step in from the forward side and reverse the direction when going back. Follow the writing direction and show the new step without movement in reduced motion.
+- For a rare, expressive motion, define the start, the key pose and the settle. Pick one device that reinforces the action, such as a small wind-up before a launch, a curved path that connects two objects, or a slight deformation on impact.
 
 ## Details that make it feel right
 
 - **Press feedback:** buttons shrink slightly while pressed (`:active { transform: scale(0.97) }`).
 - **Never grow from nothing:** enter from about `scale(0.95)` plus `opacity: 0`, not from `scale(0)`.
 - **Popovers grow from their trigger** (set `transform-origin` toward it); dialogs stay centered.
-- **Tooltips:** delay the first one, show the neighbors instantly.
+- **Tooltips** can delay the first pointer hover in a group and skip that delay for nearby triggers for a short window. Make the tooltip available on keyboard focus too.
+- **Drag release** should feel continuous. If a sheet or card settles with a spring, pass its measured release velocity to the spring. At the ends of a custom carousel, reduce movement as the user drags farther past the limit, then return to the edge. Keep button and keyboard navigation available.
 - **Interruptible:** for things triggered rapidly (toasts, toggles) use transitions, which retarget midway; keyframe animations restart from zero.
 - **Name the properties:** `transition: transform 160ms, opacity 160ms`, never `transition: all`.
 
 ## Implementation
 
-- Animate `transform` and `opacity`; avoid animating `width`, `height`, `top`, `left`, `box-shadow` or filters on large areas. For height changes, newer CSS supports `interpolate-size: allow-keywords` with `height: auto`; otherwise use `grid-template-rows: 0fr` to `1fr`.
+- Animate position with `transform` and fades with `opacity`. Avoid animating layout properties, shadows or filters on large areas.
+- For an accordion, scope `interpolate-size: allow-keywords` to the component to transition from `height: 0` to `height: auto` in [supporting browsers](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/interpolate-size). Use the existing accordion primitive, a grid-row transition or an instant toggle as a fallback.
+- If existing transitions make theme colors switch at different speeds, suspend those transitions while applying the palette. Restore them after the new styles take effect.
 - Frame-based motion (sprites, `steps()`, video, canvas) runs at 24 fps or more; below that it looks choppy.
 - Entry animations for elements that appear: `@starting-style` with transitions; for page and state transitions, the View Transitions API.
 - Scroll-driven animations (`animation-timeline: view()`) run off the main thread; use them sparingly and with a fallback that shows content without animation.
