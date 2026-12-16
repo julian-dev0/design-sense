@@ -42,6 +42,7 @@ design-sense/
     copy.md                   headlines, buttons, errors, empty states
     ai-tells.md               what makes design look AI-generated, what to do instead
     critique.md               the human-eye review loop and scoring rubric
+    design-md/                134 reference DESIGN.md files from VoltAgent/awesome-design-md (MIT)
   scripts/
     audit.js                  measures a rendered page: overflow, contrast, labels, targets, focus, zoom, stock phrases...
     contrast.mjs              contrast checker for hex, rgb and oklch colors (Node, no dependencies)
@@ -128,6 +129,8 @@ Version 2.4 draws on five clips.
 - Paywall design by [@charles.unemployed](https://www.tiktok.com/@charles.unemployed/video/7717035465089518869) and [@timbuildingapps](https://www.tiktok.com/@timbuildingapps/video/7709217454983073057).
 - [Brand palette examples by @paulxwieg](https://www.tiktok.com/@paulxwieg/video/7718408390480809249).
 - Animation [techniques](https://www.tiktok.com/@charles.unemployed/video/7709207277240159494) and [UX principles](https://www.tiktok.com/@charles.unemployed/video/7707328302939163956) from @charles.unemployed.
+
+Version 2.5 bundles the reference design systems from [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) by VoltAgent (MIT, license included in `references/design-md/`).
 
 ## Limits
 

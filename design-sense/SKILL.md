@@ -3,7 +3,7 @@ name: design-sense
 description: Makes the agent work like a senior UI/UX and web designer. Use for any visual or interface work - building or redesigning websites, landing pages, web apps, dashboards, admin panels, docs, blogs, shops, portfolios, mobile screens, components and design systems; choosing fonts, colors, layout, spacing, imagery and motion; reviewing or polishing a UI that looks generic, cluttered, dated or "AI-made"; and every form task (inputs, date/time controls, scheduling editors, dropdowns, filters, settings, multi-select). Use it even when the user only says "build a page", "make it look good" or "improve the UI".
 license: MIT
 metadata:
-  version: "2.4.0"
+  version: "2.5.0"
 ---
 
 # Design Sense
@@ -79,6 +79,8 @@ Check it before writing code: would you have written this brief for any other pr
 
 1. **Fit comes first.** The design must feel right for the subject and its audience. A bakery or café should feel warm and inviting, a bank trustworthy, a festival loud. Never trade that feeling for novelty; a cold palette on a warm subject reads as a bank or a utility, and people notice.
 2. **Then make it specific.** Within the fitting mood, replace generic choices with ones taken from this subject: its real colors (the crust, the enamel sign, the shop awning), a typeface with the right character instead of the usual one, real content and details. The current agent house style (see "Generic tells") is a problem when it is used for everything; for a warm, crafted subject it may be the right mood, so keep the warmth and make the execution specific to this brand.
+
+A reference system can help: `references/design-md/` holds 134 `DESIGN.md` files (color, type, spacing, components) from well-known sites. List the folders, read the one or two closest to the brief, and take their structure and principles, never their brand assets or names. The direction still comes from the subject.
 
 The user's explicit wishes always win over this step.
 
@@ -160,6 +162,7 @@ Read only what the task needs.
 |---|---|
 | `references/evidence.md` | You need to justify a choice, or want the research on what appeals to people |
 | `references/directions.md` | Step 3 for any new design or redesign: aesthetic directions and how to derive one |
+| `references/design-md/<brand>/DESIGN.md` | A reference design system from a well-known site helps, or the user names one ("like Linear") |
 | `references/visual-system.md` | Building or fixing type, color, spacing, layout, radius, shadows, icons, imagery, dark mode |
 | `references/patterns.md` | Building a page or section: landing, pricing and subscriptions, dashboard, docs, shop, portfolio, mobile, components, states, browser details |
 | `references/forms.md` | Any form, input, filter, settings page, date/time or scheduling control |
