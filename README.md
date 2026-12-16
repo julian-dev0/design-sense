@@ -46,6 +46,7 @@ design-sense/
     taste-skill/              Taste Skill by Leonxlnx: guide, references, scripts, assets (MIT, ~40 MB)
     image-to-code/            image-first web design guide by Leonxlnx (MIT)
     web-design-guidelines/    UI review guide by Vercel (MIT)
+    unslop/                   de-slop redesign passes, RTL and CJK rules by Damir Sokolovsky (CC BY 4.0)
   scripts/
     audit.js                  measures a rendered page: overflow, contrast, labels, targets, focus, zoom, stock phrases...
     contrast.mjs              contrast checker for hex, rgb and oklch colors (Node, no dependencies)
@@ -136,6 +137,8 @@ Version 2.4 draws on five clips.
 Version 2.5 bundles the reference design systems from [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) by VoltAgent (MIT, license included in `references/design-md/`).
 
 Version 2.6 bundles [taste-skill](https://github.com/Leonxlnx/taste-skill) and [image-to-code](https://github.com/Leonxlnx/imagegen-skills) by Leonxlnx and [web-design-guidelines](https://github.com/vercel-labs/agent-skills) by Vercel; each folder has its license and source commit. This makes the skill about 45 MB. The Taste Skill scripts start a headless browser and may download fonts, photos and map data (Google Fonts, Wikimedia, Overpass). Photo and icon credits are in the `credits.json` files; brand logos remain trademarks of their owners.
+
+Version 2.7 adds [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), licensed CC BY 4.0, not MIT; see `references/unslop/`.
 
 ## Limits
 
