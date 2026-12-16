@@ -3,7 +3,7 @@ name: design-sense
 description: Makes the agent work like a senior UI/UX and web designer. Use for any visual or interface work - building or redesigning websites, landing pages, web apps, dashboards, admin panels, docs, blogs, shops, portfolios, mobile screens, components and design systems; choosing fonts, colors, layout, spacing, imagery and motion; reviewing or polishing a UI that looks generic, cluttered, dated or "AI-made"; and every form task (inputs, date/time controls, scheduling editors, dropdowns, filters, settings, multi-select). Use it even when the user only says "build a page", "make it look good" or "improve the UI".
 license: MIT
 metadata:
-  version: "2.5.0"
+  version: "2.6.0"
 ---
 
 # Design Sense
@@ -163,6 +163,9 @@ Read only what the task needs.
 | `references/evidence.md` | You need to justify a choice, or want the research on what appeals to people |
 | `references/directions.md` | Step 3 for any new design or redesign: aesthetic directions and how to derive one |
 | `references/design-md/<brand>/DESIGN.md` | A reference design system from a well-known site helps, or the user names one ("like Linear") |
+| `references/taste-skill/GUIDE.md` | Building or redesigning a company, product or landing page to a high finish. `<skill>` in it means `references/taste-skill/`; its scripts need Node 22+ and Chrome, Edge or Chromium and may fetch fonts, photos and maps |
+| `references/web-design-guidelines/GUIDE.md` | Reviewing UI code against Web Interface Guidelines and accessibility |
+| `references/image-to-code/GUIDE.md` | A visually important page and an image generator is available: design images first, then code |
 | `references/visual-system.md` | Building or fixing type, color, spacing, layout, radius, shadows, icons, imagery, dark mode |
 | `references/patterns.md` | Building a page or section: landing, pricing and subscriptions, dashboard, docs, shop, portfolio, mobile, components, states, browser details |
 | `references/forms.md` | Any form, input, filter, settings page, date/time or scheduling control |

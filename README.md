@@ -43,6 +43,9 @@ design-sense/
     ai-tells.md               what makes design look AI-generated, what to do instead
     critique.md               the human-eye review loop and scoring rubric
     design-md/                134 reference DESIGN.md files from VoltAgent/awesome-design-md (MIT)
+    taste-skill/              Taste Skill by Leonxlnx: guide, references, scripts, assets (MIT, ~40 MB)
+    image-to-code/            image-first web design guide by Leonxlnx (MIT)
+    web-design-guidelines/    UI review guide by Vercel (MIT)
   scripts/
     audit.js                  measures a rendered page: overflow, contrast, labels, targets, focus, zoom, stock phrases...
     contrast.mjs              contrast checker for hex, rgb and oklch colors (Node, no dependencies)
@@ -131,6 +134,8 @@ Version 2.4 draws on five clips.
 - Animation [techniques](https://www.tiktok.com/@charles.unemployed/video/7709207277240159494) and [UX principles](https://www.tiktok.com/@charles.unemployed/video/7707328302939163956) from @charles.unemployed.
 
 Version 2.5 bundles the reference design systems from [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) by VoltAgent (MIT, license included in `references/design-md/`).
+
+Version 2.6 bundles [taste-skill](https://github.com/Leonxlnx/taste-skill) and [image-to-code](https://github.com/Leonxlnx/imagegen-skills) by Leonxlnx and [web-design-guidelines](https://github.com/vercel-labs/agent-skills) by Vercel; each folder has its license and source commit. This makes the skill about 45 MB. The Taste Skill scripts start a headless browser and may download fonts, photos and map data (Google Fonts, Wikimedia, Overpass). Photo and icon credits are in the `credits.json` files; brand logos remain trademarks of their owners.
 
 ## Limits
 
