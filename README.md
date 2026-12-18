@@ -8,13 +8,49 @@ An [Agent Skill](https://agentskills.io) that makes your AI coding agent work li
 
 Works with Claude Code, Codex, Gemini CLI and any agent that reads `SKILL.md` skills. Formerly `design-better-inputs`; the form guidance is still included.
 
+![A bouldering gym landing page built with design-sense: workshop yellow, a large condensed headline and a photo of a climber](docs/example.png)
+
+Built with mode 4 from one prompt, one run; prices and address are invented. Photo: [Holds along an indoor boulder problem](https://commons.wikimedia.org/wiki/File:Holds_along_an_indoor_boulder_problem.jpg) by Bobjgalindo, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), cropped.
+
+## Install
+
+```bash
+npx skills add julian-dev0/design-sense
+```
+
+Or copy the folder by hand:
+
+```bash
+git clone https://github.com/julian-dev0/design-sense.git
+cp -r design-sense/design-sense ~/.claude/skills/    # Claude Code
+cp -r design-sense/design-sense ~/.codex/skills/     # Codex
+cp -r design-sense/design-sense ~/.gemini/skills/    # Gemini CLI
+```
+
+Start a new session afterwards. If you had `design-better-inputs` installed, remove it; this skill replaces it.
+
+## Pick a mode
+
+The skill first asks what you want, then loads only that mode's files. It asks in your language and skips the question when your request already makes it clear.
+
+| # | Mode | What you get |
+|---|---|---|
+| 1 | New design | Directions to choose from, a design system, the build and a review loop |
+| 2 | Improve a design | Redesign (new look) or polish (identity stays) |
+| 3 | Unslop | The AI look removed, features and content kept |
+| 4 | Company or landing page | A new design built to sell, with parts from the bundled Taste Skill |
+| 5 | Image first | Design images first, then code (needs an image generator) |
+| 6 | Review / audit | Findings by severity, nothing changed |
+| 7 | Single topics | Forms, motion or copy |
+| 8 | Design system | A brand reference or a `DESIGN.md` for your project |
+
 ## The problem
 
 Ask an AI agent for a website and you get something that works but looks like every other generated page: the same centered hero, three icon cards, a purple gradient, or lately a cream background with a fancy serif and one green accent. Underneath, small things are broken: grey text that fails contrast, inputs without labels, a layout that scrolls sideways on phones.
 
 Models converge on the same safe defaults. Good designers don't: they start from the subject, make deliberate choices, and look critically at what they built.
 
-## What the skill does
+## What a new design goes through
 
 1. **Understands the job** before designing: who uses it, on what device, the one job of the screen, real content instead of lorem ipsum.
 2. **Names the surface** (selling, working, reading, buying, showing) and spends boldness only where it pays off.
@@ -31,7 +67,8 @@ The guidance is grounded in research on what people respond to: snap judgments i
 
 ```
 design-sense/
-  SKILL.md                    the workflow, priorities, quality floor, generic tells
+  SKILL.md                    mode menu, quality floor, generic tells
+  modes/                      one short file per mode: what to do and what to read
   references/
     evidence.md               research on what appeals to people, with sources
     directions.md             deriving a visual direction; 13 starting points
@@ -54,24 +91,7 @@ design-sense/
   assets/icon.svg
 ```
 
-The agent reads only the reference files a task needs, so simple requests stay cheap.
-
-## Install
-
-```bash
-npx skills add julian-dev0/design-sense
-```
-
-Or copy the folder by hand:
-
-```bash
-git clone https://github.com/julian-dev0/design-sense.git
-cp -r design-sense/design-sense ~/.claude/skills/    # Claude Code
-cp -r design-sense/design-sense ~/.codex/skills/     # Codex
-cp -r design-sense/design-sense ~/.gemini/skills/    # Gemini CLI
-```
-
-Start a new session afterwards. If you had `design-better-inputs` installed, remove it; this skill replaces it.
+The agent reads only the files of the chosen mode, so simple requests stay cheap.
 
 ## Usage
 
@@ -103,19 +123,6 @@ warning headings     Heading level jumps from h2 to h4                h4 "Global
 node design-sense/scripts/contrast.mjs "#5b6168" "#fafaf9" "oklch(0.72 0.14 250)" "oklch(0.2 0.01 250)"
 ```
 
-## How it was tested
-
-The skill was developed in five rounds of A/B tests in December 2026. In each round, agents built the same tasks with and without the skill: a bakery landing page, a shop owner dashboard, a mobile availability form, CLI documentation and a festival website. Every page was rendered at 1440 and 390 px in light and dark, measured with `audit.js`, and then compared blind by a separate reviewer agent that did not know which page used the skill.
-
-- **Measured problems.** With the skill (whose agents also ran its audit script while building), 8 of 8 pages had no audit errors. Without it, 6 of 8 had errors such as text contrast below 4.5:1, unlabeled fields or links without accessible names.
-- **The default look.** Without the skill, 6 of 8 pages used the same cream background with Fraunces or Instrument Serif. With the final versions of the skill, none of 10 pages did.
-- **Blind comparison.** In the last two rounds, the version with the skill was named the winner in all 4 comparisons (two of them by the reviewer's overall verdict at equal points: 45:45 and 44:44; the others 47:40 and 51:43) and was rated as looking less AI-generated in all 4 (average 4.5 vs 6.3 on a 10-point "looks generated" scale).
-- **What the tests changed.** An early version pushed so hard against the cream default that a bakery came out cold blue and lost the blind test ("looks like a bank"). The skill now puts fit to the subject before novelty. Tests also showed that examples in the skill prime agents to copy them, and that agents skip checks unless the skill insists, so the review gate is now explicit.
-
-These are small samples judged by AI reviewers, not a user study. Treat them as evidence that the process works, not as a guarantee for every page.
-
-The tests were run on version 2.0. The additions in 2.1 (worst-case data, motion and browser details, more audit checks) have not been A/B tested; the new audit checks were verified on sample pages and on the earlier test pages. The guidance added in 2.2 through 2.4 has not been tested in an implementation.
-
 ## Inspired by
 
 Version 2.1 takes ideas, rewritten in this skill's own words, from other good design skills. They are worth a look:
@@ -139,6 +146,8 @@ Version 2.5 bundles the reference design systems from [awesome-design-md](https:
 Version 2.6 bundles [taste-skill](https://github.com/Leonxlnx/taste-skill) and [image-to-code](https://github.com/Leonxlnx/imagegen-skills) by Leonxlnx and [web-design-guidelines](https://github.com/vercel-labs/agent-skills) by Vercel; each folder has its license and source commit. This makes the skill about 45 MB. The Taste Skill scripts start a headless browser and may download fonts, photos and map data (Google Fonts, Wikimedia, Overpass). Photo and icon credits are in the `credits.json` files; brand logos remain trademarks of their owners.
 
 Version 2.7 adds [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), licensed CC BY 4.0, not MIT; see `references/unslop/`.
+
+Version 3.0 turns the skill into a router: a short `SKILL.md` asks for one of eight modes and loads only its files.
 
 ## Limits
 
