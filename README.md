@@ -41,7 +41,7 @@ The skill first asks what you want, then loads only that mode's files. It asks i
 | 4 | Company or landing page | A new design built to sell, with parts from the bundled Taste Skill |
 | 5 | Image first | Design images first, then code (needs an image generator) |
 | 6 | Review / audit | Findings by severity, nothing changed |
-| 7 | Single topics | Forms, motion or copy |
+| 7 | Single topics | Forms, motion, copy or app design |
 | 8 | Design system | A brand reference or a `DESIGN.md` for your project |
 
 ## The problem
@@ -73,6 +73,7 @@ design-sense/
     evidence.md               research on what appeals to people, with sources
     directions.md             deriving a visual direction; 13 starting points
     visual-system.md          type, color, spacing, layout, depth, icons, imagery, tokens
+    apps.md                   app design: navigation, iOS and Android rules, permissions, store assets, sources
     patterns.md               landing pages, dashboards, docs, shops, mobile, components, states
     forms.md                  inputs, date/time, scheduling editors, validation
     motion.md                 timing, easing, choreography, reduced motion
@@ -148,6 +149,8 @@ Version 2.6 bundles [taste-skill](https://github.com/Leonxlnx/taste-skill) and [
 Version 2.7 adds [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), licensed CC BY 4.0, not MIT; see `references/unslop/`.
 
 Version 3.0 turns the skill into a router: a short `SKILL.md` asks for one of eight modes and loads only its files.
+
+Version 3.1 adds an app design reference with platform rules, store asset sizes and linked sources.
 
 ## Limits
 

@@ -139,6 +139,8 @@ Bakeries, cafés, restaurants, shops, salons, practices, studios. Most visitors 
 
 ## Mobile app screens
 
+For a real app (native or installable), read `references/apps.md`.
+
 - Primary actions in the thumb zone (bottom half), bottom tab bar for main destinations, back navigation where people expect it.
 - Sticky bars (save bars, bottom navigation, cookie notes) stay compact, at most about 15 % of the screen height, have a solid background and a top border or shadow, and the page gets bottom padding of at least their height so nothing is hidden underneath. Check the last element of the page is fully visible.
 - The first mobile screen shows the task itself. Summaries, charts and overviews go below the first task or behind a toggle; one compact summary line is enough on top.

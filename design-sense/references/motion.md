@@ -46,7 +46,7 @@ The more often something happens, the less it may move.
 
 ## Micro-interaction menu
 
-The small transitions that generated UI skips unless someone asks. It is a menu, not a checklist: take what explains a change on this surface, and check "How often will people see it?" first. The detail in the second column is what makes each one feel crafted.
+The small transitions that generated UI skips unless someone asks. It is a menu, not a checklist: take what explains a change on this surface, and check "How often will people see it?" first. When a request only says "add animations", choose effects by name from here and say which, instead of defaulting to generic fades. The detail in the second column is what makes each one feel crafted.
 
 | Interaction | The craft detail |
 |---|---|
@@ -56,6 +56,7 @@ The small transitions that generated UI skips unless someone asks. It is a menu,
 | "Learn more" hover | The chevron opens up and moves away from the label |
 | Avatar group hover | The neighbors lift a little too, less than the hovered one |
 | Card stack hover | Cards fan out with a small spring overshoot |
+| Sticky nav with a glass effect | Translucent fill plus `backdrop-filter`, a solid fill as fallback; text stays readable over the busiest content behind it |
 | **Now and then** | |
 | Text state swap ("processing" to "completed") | Soft blur crossfade instead of a hard replace |
 | Number change | Digits pop in one after another, not the whole number at once |
@@ -67,6 +68,8 @@ The small transitions that generated UI skips unless someone asks. It is a menu,
 | AI or media placeholder | A shifting color glow along the edges instead of a grey sweep |
 | Dropdown from a button | The button morphs into the menu |
 | Toast | Leaves faster than it arrives |
+| Jump to a section | `scroll-behavior: smooth` for in-page anchors, never a script that takes over scrolling; `scroll-margin-top` keeps the heading clear of a sticky nav |
+| Back to top | Long pages only; appears after a screen or two, never covers content or controls, and moves focus to the top too |
 | Plus button to actions | Liquid stretch as the actions split off (gooey filter) |
 | **Rare** (delight fits) | |
 | Success check | Arrives out of a heavy blur |
@@ -74,10 +77,14 @@ The small transitions that generated UI skips unless someone asks. It is a menu,
 | Publish or finish | Confetti bursts and lands on the button |
 | **Sell and Show only** | |
 | 3D tilt on a card or product | A glare follows the cursor |
+| Magnetic button | Pulls a few pixels toward a nearby pointer and springs back; the hit area stays put |
+| Cursor spotlight | A soft radial light follows the pointer over one dark surface |
+| Custom cursor | Only where it says something ("drag", "view"); text fields keep the native cursor |
+| Scroll reveal | One section that earns it, not every section; content is visible without script or animation support |
 
-Timing, easing, stagger and origin follow the sections above. Visible bounce and particles belong to playful directions. Keep blur and goo filters on small elements. Hover effects need `@media (hover: hover)`, and the information must not depend on them. With reduced motion, drop tilt, shake, particles and confetti, and replace blur and movement with a quick fade.
+Timing, easing, stagger and origin follow the sections above. Visible bounce and particles belong to playful directions. Keep blur and goo filters on small elements. Hover effects need `@media (hover: hover)`, and the information must not depend on them. With `modes/company-site.md` (option 4), the taste-skill's stricter motion rules win; it bans several of these. With reduced motion, drop tilt, magnetic pull, spotlight, the custom cursor, scroll reveals, shake, particles and confetti, and replace blur and movement with a quick fade.
 
-Collected from a TikTok by @charles.unemployed (inspired by Jakub Antalik), December 2026.
+Collected from a TikTok by @charles.unemployed (inspired by Jakub Antalik) and an Instagram reel by @alan.buildz, December 2026.
 
 ## Choreography
 

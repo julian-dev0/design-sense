@@ -7,7 +7,8 @@ If it is not clear, first ask in one line: **polish** (identity stays, only the 
 1. **Read what exists:** brand, tokens, components, `DESIGN.md`, code conventions. Screenshot the current state (1440 px and 390 px) and look at all of them.
 2. **Polish:** only steps 1, 5 and 6 of `modes/new.md` with `references/visual-system.md`, `references/critique.md`, and `references/forms.md` or `references/motion.md` if needed. Propose no new direction.
 3. **Redesign:** read and follow all of `modes/new.md`, especially step 3 (two or three directions, the user chooses). Also `references/directions.md`, `references/visual-system.md`, `references/patterns.md`, `references/ai-tells.md`, `references/critique.md`.
-4. Name the before and after screenshots in the handover.
+4. For an app (native iOS or Android, React Native, Flutter, installable web app), also read `references/apps.md`; keep its platform conventions.
+5. Name the before and after screenshots in the handover.
 
 ## Working inside an existing product
 

@@ -2,7 +2,7 @@
 
 A new interface from scratch. Paths are relative to the skill folder `design-sense/`.
 
-**Load for this option:** `references/directions.md` (step 3), `references/visual-system.md` (step 4), `references/patterns.md` and `references/copy.md` (step 5), `references/ai-tells.md` and `references/critique.md` (step 6). `references/forms.md`, `references/motion.md`, `references/evidence.md` and `references/design-md/<brand>/DESIGN.md` only when the task needs them. Quality floor and generic tells are in `SKILL.md`.
+**Load for this option:** `references/directions.md` (step 3), `references/visual-system.md` (step 4), `references/patterns.md` and `references/copy.md` (step 5), `references/ai-tells.md` and `references/critique.md` (step 6). `references/forms.md`, `references/motion.md`, `references/evidence.md` and `references/design-md/<brand>/DESIGN.md` only when the task needs them. For an app (native iOS or Android, React Native, Flutter, installable web app), also read `references/apps.md` (steps 1, 5 and 6). Quality floor and generic tells are in `SKILL.md`.
 
 ## The loop
 

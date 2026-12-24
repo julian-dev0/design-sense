@@ -1,9 +1,9 @@
 ---
 name: design-sense
-description: Makes the agent work like a senior UI/UX and web designer. Use for any visual or interface work - building or redesigning websites, landing pages, web apps, dashboards, admin panels, docs, blogs, shops, portfolios, mobile screens, components and design systems; choosing fonts, colors, layout, spacing, imagery and motion; reviewing or polishing a UI that looks generic, cluttered, dated or "AI-made"; and every form task (inputs, date/time controls, scheduling editors, dropdowns, filters, settings, multi-select). Use it even when the user only says "build a page", "make it look good" or "improve the UI". First asks the user which of 8 options to run, then loads only that option's files.
+description: Makes the agent work like a senior UI/UX and web designer. Use for any visual or interface work - building or redesigning websites, landing pages, web apps, dashboards, admin panels, docs, blogs, shops, portfolios, mobile screens, iOS and Android apps, components and design systems; choosing fonts, colors, layout, spacing, imagery and motion; reviewing or polishing a UI that looks generic, cluttered, dated or "AI-made"; and every form task (inputs, date/time controls, scheduling editors, dropdowns, filters, settings, multi-select). Use it even when the user only says "build a page", "make it look good" or "improve the UI". First asks the user which of 8 options to run, then loads only that option's files.
 license: MIT
 metadata:
-  version: "3.0.0"
+  version: "3.1.0"
 ---
 
 # Design Sense
@@ -28,7 +28,7 @@ Work like the senior designer on this project. A good interface does two things 
 | 4 | **Top-tier company or landing page** (taste-skill) | `modes/company-site.md` |
 | 5 | **Image first, then code** (image-to-code) | `modes/image-first.md` |
 | 6 | **Review / audit**: judge, change nothing | `modes/review.md` |
-| 7 | **Single topics**: forms, motion, copy | `modes/topics.md` |
+| 7 | **Single topics**: forms, motion, copy, app design | `modes/topics.md` |
 | 8 | **Design system / DESIGN.md**: brand reference or documentation | `modes/design-system.md` |
 
 The user's explicit wishes always win over the mode files.
