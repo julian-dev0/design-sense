@@ -1,6 +1,6 @@
 # Design directions
 
-A direction is the set of choices that make a design feel like it belongs to its subject: type, color, shape, density, imagery, motion and voice. This file shows how to derive one and gives starting points. The starting points are not templates. Adapt them, combine them, and change at least one thing per project.
+A direction is the set of choices that make a design feel like it belongs to its subject: type, color, shape, density, imagery, motion and voice. This file shows how to derive one. The starting points in section 3 describe what each mood is made of; they carry no palettes on purpose, because a ready palette gets copied and every bakery ends up the same.
 
 ## 1. Derive it from the subject
 
@@ -15,7 +15,7 @@ Answer these before picking anything:
 
 ## 2. Set the dials
 
-First write down the look that comes to mind immediately. That is the default, the one every agent would produce; treat it as the version to beat. Right now it is usually: warm off-white paper background, a high-contrast serif display, one forest-green or terracotta accent, small tracked all-caps labels. Keep its mood if the subject genuinely calls for it (warm, crafted subjects often do), but make the execution specific: the subject's own colors and details, a less common typeface with the same character. Change it completely when the subject does not call for it.
+First write down the look that comes to mind immediately. That is the default, the one every agent would produce; treat it as the version to beat. Right now it is usually: warm off-white paper background, a serif display, one terracotta, oxblood or forest-green accent, small tracked all-caps labels, six sections on the same ground. Keep its mood if the subject genuinely calls for it (warm, crafted subjects often do), but make the execution specific: the subject's own colors and details, a less common typeface with the same character. Change it completely when the subject does not call for it.
 
 
 Every direction is a position on these dials. Writing them down prevents the "default middle" look:
@@ -36,9 +36,11 @@ Once a direction is chosen, try the palette, typography and imagery together on 
 
 ## 3. Starting points
 
+**How to use them.** Find the one your subject falls into: that is roughly what everyone will build for it. Keep its feeling and its warnings, take colors and details from the subject instead, and let at least two of your three ideas leave it. Colors come from things you can name ("the green of the felt strip"), then get checked with `scripts/contrast.mjs`.
+
 Font names are free families on Google Fonts unless noted. Each direction lists several options: pick by fit, and do not reach for the first option every time.
 
-**Overused right now.** AI agents currently converge on a few display and brand faces: Fraunces, Instrument Serif, Playfair Display, Space Grotesk, Bricolage Grotesque, Geist, DM Sans and Figtree, and on a few accent colors: forest green, terracotta, and cobalt on cool grey. Do not choose these for display type or as the brand accent unless the user or the brand asks for them, or the subject clearly calls for exactly that (an institution's own blue, for example); pick another option with the same character from the lists below. Neutral text faces such as Inter or IBM Plex Sans remain fine for body text and dense Work UI. Across different projects, avoid repeating the display face you used last time. Example palettes are sketches that pass contrast in the roles named (checked with `scripts/contrast.mjs`); build the full system with `visual-system.md`.
+**Overused right now.** AI agents currently converge on a few display and brand faces: Fraunces, Instrument Serif, Playfair Display, Space Grotesk, Bricolage Grotesque, Geist, DM Sans and Figtree, and on a few accent colors: forest green, terracotta, oxblood, and cobalt on cool grey. Do not choose these for display type or as the brand accent unless the user or the brand asks for them, or the subject clearly calls for exactly that (an institution's own blue, for example); pick another option with the same character from the lists below. Nearly as worn, so never the automatic first pick: Syne, Outfit, Plus Jakarta Sans, Instrument Sans, Space Mono, DM Serif Display, Cormorant, Lora, Crimson, Newsreader; fine where they truly fit best. Neutral text faces such as Inter or IBM Plex Sans remain fine for body text and dense Work UI. Across different projects, avoid repeating the display face you used last time. Build the full color system with `visual-system.md`.
 
 ### Quiet precision
 
@@ -46,7 +48,7 @@ Modernist, Swiss-inspired clarity. Grids, alignment and typography do the work; 
 
 - **Fits:** B2B software, finance, architecture, engineering, consultancies, data products.
 - **Type:** one strong grotesque in several weights: Inter Tight, Instrument Sans, Hanken Grotesk, Public Sans, Schibsted Grotesk, IBM Plex Sans. Tight letter-spacing on large sizes.
-- **Color:** near-white and near-black with cool or neutral greys; a single saturated accent (signal red, cobalt, emerald). Example: bg `#FAFAF9`, text `#0F1113`, muted `#5B6168`, line `#E3E5E8`, accent `#D93025`.
+- **Color:** near-white and near-black with cool or neutral greys; a single saturated accent (signal red, cobalt, emerald).
 - **Layout:** strict 12-column grid, strong left alignment, asymmetric compositions, generous margins, big numbers.
 - **Shape:** small radii (0-6 px), hairline rules instead of boxes, almost no shadows.
 - **Imagery:** precise product shots, diagrams, data visualizations, architectural photography.
@@ -59,8 +61,8 @@ Modernist, Swiss-inspired clarity. Grids, alignment and typography do the work; 
 Magazine and newspaper thinking: strong headlines, reading comfort, typographic hierarchy.
 
 - **Fits:** media, blogs, essays, cultural institutions, publishers, research, long-form storytelling.
-- **Type:** expressive serif headlines with a readable text face: Newsreader, Source Serif 4, Literata, Spectral, Libre Caslon, Crimson Pro, Petrona; pair with a plain grotesque for UI and captions.
-- **Color:** paper whites, ink blacks, one rich accent (oxblood, deep blue, forest). Example: bg `#FBFAF7`, text `#1A1A1A`, muted `#6B6B6B`, accent `#9B1B30`.
+- **Type:** expressive serif headlines with a readable text face: Source Serif 4, Literata, Spectral, Libre Caslon, Crimson Pro, Petrona; pair with a plain grotesque for UI and captions.
+- **Color:** paper whites, ink blacks, one rich accent (oxblood, deep blue, forest).
 - **Layout:** multi-column grids, varied article widths, pull quotes, captions, generous reading measure, clear section breaks.
 - **Shape:** square corners, rules and dividers, very little shadow.
 - **Imagery:** large editorial photography, illustrations, full-bleed images with captions.
@@ -73,8 +75,8 @@ Magazine and newspaper thinking: strong headlines, reading comfort, typographic 
 Human, local, made-by-hand. Feels like a place you could walk into.
 
 - **Fits:** bakeries, restaurants, cafés, small shops, makers, hospitality, family businesses, local services.
-- **Type:** a characterful serif, slab or soft display (Young Serif, Gloock, Bitter, Zilla Slab, Alegreya, Vollkorn, DM Serif Display), with a friendly sans for text (Work Sans, Nunito Sans, Karla, Mulish, Be Vietnam Pro). Optionally one handwritten accent used sparingly.
-- **Color:** warm off-whites, earthy tones (flour, crust, terracotta, olive, mustard), dark brown instead of black. Example: bg `#FBF6EE`, text `#2B2118`, muted `#7A6A58`, accent `#A8432D`, second accent `#5F7A3A`.
+- **Type:** a characterful serif, slab or soft display (Young Serif, Gloock, Bitter, Zilla Slab, Alegreya, Vollkorn), with a friendly sans for text (Work Sans, Nunito Sans, Karla, Mulish, Be Vietnam Pro). Optionally one handwritten accent used sparingly.
+- **Color:** warm off-whites, earthy tones (flour, crust, terracotta, olive, mustard), dark brown instead of black.
 - **Layout:** relaxed, slightly irregular, photos that overlap or break the grid, menu-like lists.
 - **Shape:** soft radii, paper textures in moderation, stamp or label shapes.
 - **Imagery:** real photos of the place, the people and the products; close-ups of texture. This direction lives or dies on real photography.
@@ -87,8 +89,8 @@ Human, local, made-by-hand. Feels like a place you could walk into.
 Approachable software that non-experts enjoy using.
 
 - **Fits:** consumer apps, SaaS for small businesses, education, personal finance, health apps, productivity.
-- **Type:** rounded or humanist sans with personality: Plus Jakarta Sans, Manrope, Outfit, Onest, Urbanist, Albert Sans, Red Hat Display, Nunito.
-- **Color:** light, clean base; one confident brand color plus one or two supporting tints; soft semantic colors. Example: bg `#FFFFFF`, surface `#F4F6FA`, text `#18212F`, muted `#5B6576`, brand `#2559E6`, support fill `#FFB547` (with dark text).
+- **Type:** rounded or humanist sans with personality: Manrope, Onest, Urbanist, Albert Sans, Red Hat Display, Nunito.
+- **Color:** light, clean base; one confident brand color plus one or two supporting tints; soft semantic colors.
 - **Layout:** clear product screenshots, alternating text and image rows, comparison and pricing that are easy to scan.
 - **Shape:** medium radii (8-16 px), soft layered shadows, pill buttons fit well here.
 - **Imagery:** real product UI (clean, with realistic data), simple illustrations, friendly photography.
@@ -102,7 +104,7 @@ Feels like a precise tool for experts: honest, information-dense, fast.
 
 - **Fits:** developer tools, APIs, infrastructure, security, scientific and engineering software, hardware.
 - **Type:** neutral grotesque plus a good monospace for code and data: IBM Plex Sans / Plex Mono, Archivo / JetBrains Mono, Familjen Grotesk / DM Mono, Red Hat Text / Red Hat Mono, Chivo / Chivo Mono (more character). Use tabular numbers.
-- **Color:** either dark (charcoal, not pure black) or crisp light; one functional accent taken from the product (amber, cyan, coral) plus syntax-highlight colors. Near-black with acid green is the reflex version. Example dark: bg `#131920`, surface `#1B232C`, text `#E6E8EB`, muted `#93A0AD`, accent `#F2A93B` (dark text on accent fills).
+- **Color:** either dark (charcoal, not pure black) or crisp light; one functional accent taken from the product (amber, cyan, coral) plus syntax-highlight colors. Near-black with acid green is the reflex version.
 - **Layout:** grids that show structure, code samples next to explanations, tables, keyboard shortcuts, terminal or diagram heroes.
 - **Shape:** small radii, thin borders, subtle grid lines or dot patterns.
 - **Imagery:** real code, real terminal output, architecture diagrams, product UI. Not abstract 3D blobs.
@@ -115,8 +117,8 @@ Feels like a precise tool for experts: honest, information-dense, fast.
 Big type, strong color, confident composition. Built to be noticed.
 
 - **Fits:** campaigns, events, festivals, music, activism, sports, youth brands, launches.
-- **Type:** condensed or heavy display faces at huge sizes: Anton, Archivo Black, Big Shoulders Display, Unbounded, Syne, Climate Crisis; a simple grotesque for text.
-- **Color:** two or three saturated colors with hard contrast, or black, white and one loud color. Example: `#FFE600` yellow and `#FF3B30` red fields with `#111111` text, `#FFFFFF` paper. White text on that red fails contrast; use black.
+- **Type:** condensed or heavy display faces at huge sizes: Anton, Archivo Black, Big Shoulders Display, Unbounded, Climate Crisis; a simple grotesque for text.
+- **Color:** two or three saturated colors with hard contrast, or black, white and one loud color.
 - **Layout:** type as image, overlapping elements, extreme scale contrast, edge-to-edge sections, intentional grid breaks.
 - **Shape:** hard edges, thick rules, cut-outs, stickers.
 - **Imagery:** high-contrast photography, duotones, collage.
@@ -129,8 +131,8 @@ Big type, strong color, confident composition. Built to be noticed.
 Restraint signals quality. Space, fine type and excellent imagery.
 
 - **Fits:** fashion, jewelry, watches, premium hotels, real estate, architecture and design studios, fine dining.
-- **Type:** refined serif or high-contrast display (Cormorant Garamond, Bodoni Moda, Italiana, Gloock, Marcellus) with a light, wide sans for UI (Jost, Montserrat light, Albert Sans).
-- **Color:** muted neutrals (ivory, stone, taupe, charcoal), maybe one deep tone (bottle green, navy, burgundy); no bright accents. Example: bg `#F6F3EE`, text `#1C1B19`, muted `#6E675E`, deep accent `#2F3B33`.
+- **Type:** refined serif or high-contrast display (Bodoni Moda, Italiana, Gloock, Marcellus) with a light, wide sans for UI (Jost, Montserrat light, Albert Sans).
+- **Color:** muted neutrals (ivory, stone, taupe, charcoal), maybe one deep tone (bottle green, navy, burgundy); no bright accents.
 - **Layout:** lots of space, large images, few words, slow pacing, centered compositions allowed.
 - **Shape:** sharp or barely rounded, thin lines, no heavy shadows.
 - **Imagery:** professional photography is mandatory; one image per screen rather than grids.
@@ -144,7 +146,7 @@ Energetic, colorful, friendly. Joy is the point.
 
 - **Fits:** kids, games, creative communities, consumer brands, food and drink, entertainment.
 - **Type:** rounded, bouncy or quirky display (Fredoka, Baloo 2, Rubik, Grandstander, Gluten for very playful), simple rounded text sans.
-- **Color:** several bright, harmonious colors on a light or tinted background; colored sections. Example: bg `#FFF7EC`, text `#1F1B2E`, fills `#FF6B4A` `#3DA5FF` `#FFC93C` `#6BCB77` (all with the dark text color; these brights fail as text on the light background).
+- **Color:** several bright, harmonious colors on a light or tinted background; colored sections.
 - **Layout:** stickers, shapes, illustrations, tilted elements, card collections.
 - **Shape:** big radii, blobs, thick outlines, chunky buttons with visible depth.
 - **Imagery:** custom illustration, mascots, playful photography.
@@ -157,8 +159,8 @@ Energetic, colorful, friendly. Joy is the point.
 Soft, slow, organic. Lowers the pulse.
 
 - **Fits:** wellness, mental health, yoga, outdoor and travel, sustainability, organic products, healthcare that should feel human.
-- **Type:** gentle serif or soft sans: Lora, Newsreader, Alegreya, Mulish, Nunito Sans, Karla.
-- **Color:** desaturated greens, sand, clay, sky; low contrast between surfaces, still high contrast for text. Example: bg `#F5F2EA`, text `#27322B`, muted `#58645A`, fills `#93B095` sage and `#D9A47E` clay (with dark text).
+- **Type:** gentle serif or soft sans: Alegreya, Literata, Mulish, Nunito Sans, Karla.
+- **Color:** desaturated greens, sand, clay, sky; low contrast between surfaces, still high contrast for text.
 - **Layout:** airy, flowing sections, organic shapes as section dividers, large nature photography.
 - **Shape:** large soft radii, organic curves, no hard rules.
 - **Imagery:** nature, light, hands, real people at ease.
@@ -171,7 +173,7 @@ Soft, slow, organic. Lowers the pulse.
 Deliberate reference to a specific period: mid-century, 70s, 80s, 90s web, Y2K, early computing.
 
 - **Fits:** brands with heritage, nostalgia products, music, fashion, games, events with a theme.
-- **Type:** faces typical of the era: 70s (Cooper-like soft serifs such as Young Serif, Recoleta-like DM Serif Display), mid-century (Josefin Sans, Jost), 80s/computing (Space Mono, VT323 for accents), 90s/Y2K (Syne, Unbounded, chrome effects in moderation).
+- **Type:** faces typical of the era: 70s (Cooper-like soft serifs such as Young Serif, Recoleta-like Gloock), mid-century (Josefin Sans, Jost), 80s/computing (Space Mono, VT323 for accents), 90s/Y2K (Unbounded, chrome effects in moderation).
 - **Color:** the era's palette: 70s browns, oranges, mustards; mid-century teal, coral, mustard; Y2K silver, iridescent blue.
 - **Layout:** the era's graphic devices: rainbow stripes, halftones, window chrome, grid paper.
 - **Watch out:** pastiche that hurts usability. Keep modern usability under a period skin; name the exact era instead of "retro".
@@ -181,8 +183,8 @@ Deliberate reference to a specific period: mid-century, 70s, 80s, 90s web, Y2K, 
 Immersive, atmospheric, image-led. The interface steps back.
 
 - **Fits:** film, gaming, music, photography, nightlife, automotive, premium tech launches.
-- **Type:** strong display (Big Shoulders Display, Syne, Bebas Neue, Cormorant for a filmic touch) with a clean text sans.
-- **Color:** deep charcoals and tinted darks (not pure black), light text with careful contrast, one atmospheric accent from the imagery. Example: bg `#0C0D10`, surface `#15171C`, text `#ECEDEF`, muted `#9097A1`, accent `#E9B44C`.
+- **Type:** strong display (Big Shoulders Display, Bebas Neue, Bodoni Moda for a filmic touch) with a clean text sans.
+- **Color:** deep charcoals and tinted darks (not pure black), light text with careful contrast, one atmospheric accent from the imagery.
 - **Layout:** full-bleed video and imagery, layered depth, long scroll sequences.
 - **Shape:** sharp, thin lines, glows only if motivated by the subject.
 - **Imagery:** high-quality stills and video are essential.
@@ -195,7 +197,7 @@ Trustworthy, plain, accessible for everyone. Function first, dignity always.
 
 - **Fits:** government, public services, health information, banking, insurance, utilities, NGOs, education institutions.
 - **Type:** highly legible sans: Public Sans, Atkinson Hyperlegible, Source Sans 3, Noto Sans (for many languages), Lexend.
-- **Color:** white backgrounds, dark text, one trustworthy institutional color, strong semantic colors. Example: bg `#FFFFFF`, text `#1B1F24`, muted `#4A5562`, primary `#0B5CAD`, success `#1E7A3C`, error `#B3261E`.
+- **Color:** white backgrounds, dark text, one trustworthy institutional color, strong semantic colors.
 - **Layout:** single column, clear headings, step-by-step flows, generous text size (18 px body works well), clear links.
 - **Shape:** modest radii, clear borders on inputs, obvious buttons.
 - **Imagery:** real people and places of the community, simple icons with labels.

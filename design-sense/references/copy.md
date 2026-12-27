@@ -1,3 +1,4 @@
+<!-- Adapted in part from impeccable (Apache-2.0, Copyright 2025 Paul Bakaus) and changed. See NOTICE.md. -->
 # Words on the screen
 
 Copy is part of the design. A specific headline, a clear button and a helpful error do more for a page than any visual effect, and generic copy makes a well-designed page feel like a template.
@@ -10,6 +11,7 @@ Copy is part of the design. A specific headline, a clear button and a helpful er
 - **One job per element.** A heading orients, a subline explains, a button acts, a hint helps. Do not make one element do three jobs.
 - **Short, then shorter.** Cut filler words, redundant intros and "simply/just/easily".
 - **Sentence case** for headings, buttons and labels. All caps only for very short labels, if the direction calls for it.
+- **Read the whole path.** Button, dialog title, confirmation and success message are one conversation; change them together.
 - **Consistent vocabulary.** One name per concept across the whole product. If the button says "Publish", the confirmation says "Published".
 
 ## Headlines

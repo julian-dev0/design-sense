@@ -2,11 +2,23 @@
 
 A new interface from scratch. Paths are relative to the skill folder `design-sense/`.
 
-**Load for this option:** `references/directions.md` (step 3), `references/visual-system.md` (step 4), `references/patterns.md` and `references/copy.md` (step 5), `references/ai-tells.md` and `references/critique.md` (step 6). `references/forms.md`, `references/motion.md`, `references/evidence.md` and `references/design-md/<brand>/DESIGN.md` only when the task needs them. For an app (native iOS or Android, React Native, Flutter, installable web app), also read `references/apps.md` (steps 1, 5 and 6). Quality floor and generic tells are in `SKILL.md`.
+**Load each file at its step, not all at once, and do load it.** For the long ones, list the headings (`grep -n '^#' <file>`) and read only the sections named. Three gates hold the work together: **no sketch before the three ideas of step 3 are written**, **no page before the sketches of step 4 were compared as a picture**, and **no handover before the walk of step 7 has run**. Skipping the reading of step 3 is how every site ends up as the same cream page with a terracotta button and three cards.
+
+| Step | Read | Which part |
+|---|---|---|
+| 3 | `references/directions.md` | Sections 1 and 2; of section 3 the starting point your subject falls into, as the thing to beat |
+| 3 | `references/ai-tells.md` | All; before the ideas, not after the build |
+| 4 | `references/composition.md` | All for Sell, Show, Buy; section 7 for tools |
+| 5 | `references/visual-system.md` | Typography, Color, Starter tokens; the rest when you get to it |
+| 6 | `references/patterns.md` | The sections for your surface and components |
+| 6 | `references/copy.md`; `references/forms.md` as soon as there is a form | All |
+| 7 | `references/workflow.md`, `references/critique.md` | All |
+
+Only when the task needs them: `references/motion.md`, `references/harden.md`, `references/responsive.md`, `references/performance.md`, `references/evidence.md`, `references/design-md/<brand>/DESIGN.md`. For an app (native iOS or Android, React Native, Flutter, installable web app), `references/apps.md` from step 1 on.
 
 ## The loop
 
-Follow these steps for anything larger than a small fix. For a small fix, do steps 1, 5 and 6. Only step 3 waits for the user; everything else runs without interruptions.
+Follow these steps for anything larger than a small fix. For a small fix, do steps 1, 6 and 7 (spot check). Only the choice in step 4 waits for the user; everything else runs without interruptions.
 
 ### 1. Understand the job
 
@@ -33,74 +45,75 @@ The kind of surface decides where ambition goes:
 
 One product often has several surfaces. A tool's landing page is **Sell**, its settings page is **Work**.
 
-### 3. Propose directions, let the user choose
+### 3. Write three ideas
 
-Derive the look from the subject, not from habit. Read `references/directions.md`. First note for yourself a few things from the subject's world (materials, colors, words, objects) and the three choices you would make on autopilot, so you can replace them. Then offer the user **two or three clearly different directions** and wait for their choice before building. Choosing between concrete options is easy for people; describing taste from scratch is not.
-
-Keep the proposal cheap: text only, no code, no mockups, about four lines per option:
+Derive the look from the subject, not from habit. Read `references/directions.md` (sections 1 and 2) and `references/ai-tells.md`, then write this down, as text, before any file:
 
 ```
-(example for a harbour ferry timetable app)
-A  Signal flags - white, navy text, flag red and yellow accents, condensed grotesque.
-   Feels clear and maritime. Signature: departures shown like a harbour board.
-B  Sea glass - pale aqua surfaces, deep teal, rounded humanist sans.
-   Feels calm and friendly. Signature: route map drawn as soft tide lines.
-C  Night crossing - dark blue-black, warm lamp-yellow accent, mono numbers.
-   Feels atmospheric, good for evening use. Signature: live boat position glowing.
-Recommendation: A, because ...
+Subject:    5 to 8 things from its world: objects, materials, colors seen on them, words, documents
+Autopilot:  background, type and first view this category gets by default, from you too
+Idea A:     "The page is a ..." | ground and colors, each taken from a thing above | type genre | what fills the first view
+Idea B:     ...
+Idea C:     ...
 ```
 
-- Make the options differ on visible dials (background, type genre, accent hue, density), not only in name. At most one may be close to the obvious default.
-- Give a recommendation and a one-line reason. Use a structured question tool if your environment has one; otherwise ask in one short message.
-- Accept answers like "B, but with A's colors" and combine.
-- **Skip the question** and pick the strongest option yourself when the user already pinned the look, said "just build it", the change is small, you are extending an existing design system, or you run without a person to answer (automation, sub-agent, batch job). Then state the chosen direction in one line and continue.
+- The three are different **worlds**, not three layouts in one look: other ground, other type genre, other first view. At most one may sit near the autopilot. If two share a background and a font, one is missing.
+- **Fit comes first, then make it specific.** A bakery should feel inviting, a bank trustworthy, a festival loud; never trade that for novelty, a cold palette on a warm subject reads as a utility. Warm does not mean cream paper: the crust, the enamel sign and the awning are warm too, and they belong to this bakery only.
+- Would you have written the same line for any other project of this category? Then replace the part that is generic.
+- `references/design-md/` holds 134 `DESIGN.md` files of well-known sites. The one or two closest show structure and principles; never take brand assets or names.
 
-After the choice, write the short design brief you will build from:
+### 4. Sketch the three, compare them as pictures, choose
+
+Read `references/composition.md` and sketch each idea as a real first view plus the start of the next section, then put them side by side:
+
+```bash
+node <skill>/scripts/walk.mjs --compare a.html b.html c.html --out <temp dir>/sketches
+```
+
+Look at `compare.png`, judge as section 6 of `composition.md` says, and **show the picture to the user** with one line per sketch and your recommendation with its reason. Choosing between pictures is easy; describing taste is not. Accept answers like "B, but with A's colors". This is the only step that waits for the user.
+
+**Choose yourself, say so in one line and continue** when the user said "just build it" or nobody is there to answer (sub-agent, automation). Still sketch: comparing is for you too. **Skip the sketches** only for a small fix, an extension of an existing design system, or a look the user pinned down; the user's explicit wishes always win over steps 3 and 4. For a tool, the three differ in **layout and way of working** (board, table, map, one search field that does everything), not in color: walk the most frequent task through each and count the taps. Fill all three with the same ten or more realistic records and use the full width; a sketch with three rows on an empty screen loses for the wrong reason.
+
+Then write the brief you build from:
 
 ```
-Direction:  the chosen option
-Feel:       3 adjectives (warm, honest, generous)
+Idea:       the chosen sentence, and what it does to nav, prices, form, footer
+Weakest:    the weak point of the chosen sketch, and how the build fixes it
 Type:       display + text family, with the reason
-Color:      5-7 tokens with hex/oklch and their roles
+Color:      5-7 tokens with their roles and where each comes from; how the ground changes down the page
 Shape:      radius, borders vs shadows, density
 Motion:     personality and the one moment that moves
-Signature:  the one memorable element
 ```
 
-Check it before writing code: would you have written this brief for any other project of this category, or would a similar prompt have led you to the same place? If yes, change the part that is generic. Two rules decide between "fitting" and "different":
-
-1. **Fit comes first.** The design must feel right for the subject and its audience. A bakery or café should feel warm and inviting, a bank trustworthy, a festival loud. Never trade that feeling for novelty; a cold palette on a warm subject reads as a bank or a utility, and people notice.
-2. **Then make it specific.** Within the fitting mood, replace generic choices with ones taken from this subject: its real colors (the crust, the enamel sign, the shop awning), a typeface with the right character instead of the usual one, real content and details. The current agent house style (see "Generic tells") is a problem when it is used for everything; for a warm, crafted subject it may be the right mood, so keep the warmth and make the execution specific to this brand.
-
-A reference system can help: `references/design-md/` holds 134 `DESIGN.md` files (color, type, spacing, components) from well-known sites. List the folders, read the one or two closest to the brief, and take their structure and principles, never their brand assets or names. The direction still comes from the subject.
-
-The user's explicit wishes always win over this step.
-
-### 4. Build the system before the pages
+### 5. Build the system before the pages
 
 Define tokens as CSS custom properties: color roles, type scale, spacing scale, radii, shadows, durations. Then components, then pages. `references/visual-system.md` explains how to build each scale and has a starter token set. In an existing project, extend its tokens and components instead of adding a parallel system or a new UI library.
 
-### 5. Build it complete
+### 6. Build it complete
 
-Use real content, every state (`references/patterns.md`) and the quality floor below. For forms and inputs, follow `references/forms.md`. For motion, `references/motion.md`. For words on the screen, `references/copy.md`. Words are design: a specific headline does more than any gradient.
+Use real content, every state (`references/harden.md` when the interface shows data) and the quality floor in `SKILL.md`. Finish what you start: no dead links, no buttons without a function, no section that stops halfway. For forms and inputs, follow `references/forms.md`. For motion, `references/motion.md`. For words on the screen, `references/copy.md`. Words are design: a specific headline does more than any gradient.
 
-### 6. Look at it, critique, fix
+### 7. Walk, look, judge, fix, prove
 
-Render it and look at screenshots. Wide (about 1440 px) and narrow (390 px) at minimum, and light and dark if both exist. Open and look at every screenshot you took, not a sample. Run `scripts/audit.js` in the page for the measurable problems, and read every finding: fix it, or decide consciously that it does not apply. After your last change, render once more and look again; a fix you have not seen rendered is not verified. Then judge it with `references/critique.md`: squint test, first-5-seconds test, worst-case data, the AI-look self-test from `references/ai-tells.md`, rubric. Fix the biggest problem, then look again. Plan for two rounds, because first drafts are never the best version; after about three, stop and name what is still open and why.
+Read `references/workflow.md` and `references/critique.md`, then run the walk on everything you built:
 
-If you cannot render, walk through the checklist in `critique.md` against the code and say clearly what was not visually verified.
+```bash
+node <skill>/scripts/walk.mjs <local url> --out <temp dir>/1
+```
 
-### 7. Hand over
+Open its contact sheets, score the 13 areas of `references/critique.md` (the table goes into the handover; without it step 7 is not done), fix, run again with `--out <temp dir>/2 --baseline <temp dir>/1`. First drafts are never the best version: expect the first look to find real problems, fix the biggest one first, and prove the fix with a second run. When the run is clean, the page is correct, not yet good: pick its weakest section, redesign it (`composition.md`, section 6), and run once more.
 
-Summarize the direction in two or three sentences, the main decisions and why, and what you verified (widths, themes, audit results). Do not oversell. You are not done while an audit finding is unread or unexplained, or while your last change has not been rendered and looked at; finish those first instead of listing them as "not checked".
+### 8. Hand over
 
-After a new design or redesign inside a project, offer to save the brief, the tokens and the key component sizes to a `DESIGN.md`, so the next session continues the same design instead of inventing a new one.
+Summarize the direction in two or three sentences, the main decisions and why, and the evidence: the first two lines printed by the last walk, themes, scores, what is still open. List placeholders the user has to replace. Do not oversell.
+
+After a new design or redesign inside a project, offer to save it as `DESIGN.md` (format in `modes/design-system.md`), so the next session continues the same design instead of inventing a new one.
 
 ## What matters most
 
 These carry most of the result. The references explain each in depth.
 
-- **One clear hierarchy per view.** One primary message, one primary action. Build hierarchy with size, weight, color and space together. Blur your eyes (or the screenshot): the most important thing must still stand out.
+- **One clear hierarchy per view.** One primary message, one primary action, offered in one place: the same action in the navigation, as a big button and on every row is three times noise. Build hierarchy with size, weight, color and space together. Blur your eyes (or the screenshot): the most important thing must still stand out.
 - **Calm beats busy.** Low visual complexity wins first impressions. Remove before you add. Every border, box, icon, label and color must earn its place.
 - **Space groups things.** Use a spacing scale (4 or 8 px based). Put more space between groups than within them. Generous space reads as confidence; cramped space reads as cheap.
 - **Typography carries the personality.** Use at most two families, chosen for this subject. Body text at least 16 px, line height around 1.5, lines of roughly 45-75 characters, and a type scale with clear steps.

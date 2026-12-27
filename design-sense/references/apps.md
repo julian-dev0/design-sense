@@ -1,3 +1,4 @@
+<!-- Adapted in part from impeccable (Apache-2.0, Copyright 2025 Paul Bakaus) and changed. See NOTICE.md. -->
 # App design
 
 For native iOS and Android apps, React Native, Flutter and installable web apps. The visual craft in the other references still applies; this file covers what is different in an app. Sources are linked at the end (collected 19 December 2026); numbers and store rules are summarized from them or from common platform practice. Platforms change every year, so check the official page for anything that blocks a release.
@@ -148,6 +149,19 @@ Prefer components that render the platform's own controls over look-alikes drawn
 ## Test on a device
 
 Simulator screenshots show layout, not feel. On a real phone: one-handed use of the core loop, outdoors brightness, slow network and airplane mode, largest text, screen reader, dark mode, keyboard open on every form, rotate and background mid-task. `scripts/audit.js` only measures web pages.
+
+Walk an app by hand with the inventory and table from `workflow.md`. For every screen, sheet, alert, menu and permission state:
+
+| Look at | iOS | Android |
+|---|---|---|
+| Light and dark | yes | yes, also with a changed wallpaper if colors are dynamic |
+| Large text | an accessibility size of Dynamic Type | `font_scale` 1.3 and 2.0 |
+| Reduced motion | cross-fade instead of slide and zoom | animator scale off |
+| Small and large device | smallest supported iPhone, iPad if supported | compact phone, unfolded or tablet |
+| Going back | edge swipe from every pushed screen | predictive back from every screen, sheet and dialog |
+| Keyboard open | field and main action visible | the same, with IME insets |
+
+Write down device settings before you change them and restore them afterwards.
 
 ## Sources and reference libraries
 

@@ -74,7 +74,7 @@ for (let i = 0; i < args.length; i += 2) {
     const ok = (t) => (r >= t ? "pass" : "FAIL");
     console.log(
       `${args[i]} on ${args[i + 1]}: ${r.toFixed(2)}:1  ` +
-      `text ${ok(4.5)}  large text ${ok(3)}  UI ${ok(3)}  AAA text ${ok(7)}`
+      `text ${ok(4.5)}  large text ${ok(3)}  UI ${ok(3)}  (AAA text, optional: ${r >= 7 ? "yes" : "no"})`
     );
     for (const [c, label] of [[fg, args[i]], [bg, args[i + 1]]])
       if (c.outOfGamut) console.log(`  note: ${label} is outside sRGB and was clipped for this check`);

@@ -1,3 +1,4 @@
+<!-- Adapted in part from impeccable (Apache-2.0, Copyright 2025 Paul Bakaus) and changed. See NOTICE.md. -->
 # Patterns
 
 How to build common pages, sections and components well, with alternatives to the defaults. Pick what serves the content; none of these sections is mandatory.
@@ -14,7 +15,7 @@ A landing page answers, in order: What is this? Is it for me? Why believe it? Wh
 
 ### Hero
 
-The first screen must say what the thing is and who it is for, in plain words, with one primary action. Choose the hero type from the subject:
+The first screen must say what the thing is and who it is for, in plain words, with one primary action that is visible without scrolling at 1440 x 900 and 390 x 844. Choose the hero type from the subject:
 
 | Hero type | Use when |
 |---|---|
@@ -91,8 +92,9 @@ Bakeries, cafés, restaurants, shops, salons, practices, studios. Most visitors 
 
 ### App shell
 
-- Sidebar navigation for 5+ sections on desktop (collapsible), top bar for fewer. On mobile, a bottom tab bar for 3-5 primary destinations.
+- Sidebar navigation for 5+ sections on desktop (collapsible), top bar for fewer. On mobile, a bottom tab bar for 3-5 primary destinations; the rest goes under "More". A menu that breaks into two or three rows is a layout error.
 - Page header: title, short context, primary action right. Filters and search directly above the content they affect.
+- **Counter, till, reception, warehouse:** the first screen starts with the fastest input, one search field for people and things, focused on load, and the work due now right below it. A menu of tasks in front of the work costs a tap per customer.
 - Keep the layout stable across pages; people build muscle memory.
 
 ### Dashboards
@@ -170,6 +172,10 @@ Use a card when content is a self-contained, clickable or movable unit. Do not w
 - Use the native `<dialog>` element (`showModal()`) for modal dialogs and the `popover` attribute for menus and tooltips where supported. They handle focus, Escape and stacking.
 - Modal only when the user must respond before continuing. Title states the decision, buttons state the outcome ("Delete project", "Keep project").
 - Return focus to the trigger on close.
+- Before a dialog, check whether editing in place, an expanding row or a page does it better. A dialog on a dialog is a sign the flow is wrong.
+- Menus, tooltips and popovers must not sit inside a container that clips (`overflow`, `transform`); use the top layer. They stay on screen at 320 px and near every edge.
+- On phones a dialog becomes a sheet or a full screen; its header and main action stay visible while the content scrolls, also with the keyboard open.
+- Submenus open by click and keyboard, not only by hover. Diagonal pointer movement toward them does not close them.
 
 ### Feedback
 
@@ -200,16 +206,4 @@ Tabs for switching views of the same object, segmented controls for 2-4 options,
 
 ## States
 
-Every screen and component has more states than the happy path. Design them, do not leave them to defaults:
-
-| State | Do |
-|---|---|
-| **Empty (first use)** | Explain what will appear here and offer the first action; an illustration is optional, the action is not |
-| **Empty (no results)** | Say what was searched, suggest a fix (clear filters, check spelling) |
-| **Loading** | Skeletons that match the final layout for content; spinners only for short actions; show progress for long operations |
-| **Error** | What happened, in plain words, and how to fix it; keep user input; offer retry |
-| **Partial / degraded** | Show what is available and what is missing |
-| **Success** | Confirm clearly and say what happens next; a moment of delight fits here |
-| **Long content** | Long names, many items, big numbers, translations 30 % longer: test them, truncate with a tooltip or wrap gracefully |
-| **Permissions** | Hidden vs disabled vs explained: explain why something is not available when users would expect it |
-| **Offline / slow network** | Keep the UI usable and honest about what is pending |
+Every screen and component has more states than the happy path: `harden.md` lists them and what each one shows. Design them with the page, not after it.

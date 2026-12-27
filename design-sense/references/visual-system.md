@@ -1,3 +1,4 @@
+<!-- Adapted in part from impeccable (Apache-2.0, Copyright 2025 Paul Bakaus) and changed. See NOTICE.md. -->
 # Visual system
 
 How to build the scales that make a design coherent: typography, color, spacing, layout, shape, depth, icons and imagery. End of file: a starter token set.
@@ -22,7 +23,7 @@ Use a modular scale: each step multiplies by a ratio.
 | 1.25-1.333 | Balanced | Most websites, product marketing |
 | 1.414-1.618 | Dramatic | Editorial, posters, campaign pages |
 
-Example at 16 px base, ratio 1.25: 12.8, 16, 20, 25, 31, 39, 49, 61. Round to whole pixels. Limit yourself to five or six sizes in one interface.
+Example at 16 px base, ratio 1.25: 12.8, 16, 20, 25, 31, 39, 49, 61. Round to whole pixels. Limit yourself to five or six sizes in one interface. Neighboring roles differ in at least two of size, weight and color, so each is recognizable without reading. In apps use fixed `rem` sizes, not fluid ones.
 
 Make large sizes fluid so they scale between mobile and desktop:
 
@@ -35,8 +36,12 @@ Keep a `rem` part in every `clamp()` so browser zoom still works.
 ### Setting text
 
 - **Body:** 16-18 px on the web (18-20 px for reading-heavy pages), line height 1.5-1.7. Dense UI: 14 px for secondary text is acceptable on desktop, never for inputs on touch devices.
-- **Headings:** line height tightens as size grows (1.1-1.25 for large headings). Large display type often needs slightly negative letter-spacing (-0.01 to -0.03 em); small all-caps labels need positive spacing (+0.04 to +0.08 em).
-- **Measure:** 60-75 characters for body (`max-width: 65ch`). Never full-width paragraphs on desktop.
+- **Headings:** line height tightens as size grows (1.1-1.25 for headings, 0.9-1.05 for display lines as long as descenders and umlauts stay clear of the next line). Large display type often needs slightly negative letter-spacing (-0.01 to -0.03 em, never below -0.04). In tools, docs and forms, display text above about 6 rem needs a reason; on a page that sells or shows, the idea is the reason. Small all-caps labels, where they are used at all, need positive spacing (+0.04 to +0.08 em).
+- **Measure:** 60-75 characters for body (`max-width: 65ch`). Never full-width paragraphs on desktop. A wider measure needs more line height.
+- **Light on dark** looks thinner and tighter: a little more line height and tracking, sometimes one weight step more.
+- **Paragraphs** are separated by space or by indent, not both.
+- **No jump when the font loads:** a fallback `@font-face` on a local font with `size-adjust` and `ascent-override`.
+- **Labels centered to the eye:** `text-box: trim-both cap alphabetic` on the text inside a button or badge, where supported.
 - **Weight for hierarchy:** combine size with weight and color. A 600 weight heading at a modest size often looks more refined than a huge 400 heading.
 - **Numbers:** `font-variant-numeric: tabular-nums` in tables, prices and timers so digits align.
 - **Codes and IDs:** `font-variant-numeric: slashed-zero` (or a font that marks the zero), so nobody mixes up 0 and O.
@@ -62,6 +67,19 @@ Define colors by role, then assign values:
 | `--success`, `--warning`, `--danger`, `--info` | Status, each with a soft background variant |
 | `--focus` | Focus ring (often the accent) |
 
+### Strategy before palette
+
+Decide how much color the surface carries, then pick values:
+
+| Strategy | Color covers | Fits |
+|---|---|---|
+| **Accent only** | Actions, selection, status | Work, Learn, Buy |
+| **One committed color** | 30-60 % of the view, in clear regions | Sell, brands with one strong color |
+| **Full palette** | 3-4 colors, each with a fixed role | Events, education, food, culture |
+| **Drenched** | The background itself | Campaigns, Show |
+
+The strongest color owns one deliberate region instead of being sprinkled. Light or dark follows from where and when people use it, not from the category.
+
 ### The background is a decision
 
 The background color sets the mood more than anything else on the page, so choose it, do not inherit it. Options: pure or cool white (clean, clinical, modern), a tinted light color taken from the brand hue (fresh, branded), warm off-white or paper (craft, food, hospitality, print; right for those subjects, but overused elsewhere by AI agents), mid-tone or saturated color fields (bold, campaign), dark neutrals (media, tools, night). Different sections may use different backgrounds to create rhythm.
@@ -77,10 +95,11 @@ The background color sets the mood more than anything else on the page, so choos
    --brand-900: oklch(0.28 0.08 250);
    ```
 
-3. **Tint the neutrals.** Give greys a tiny amount of the brand hue (chroma 0.005-0.02). Pure greys next to a colored brand look dead; tinted ones look designed.
+3. **Tint the neutrals when it ties things together.** Greys with a tiny amount of the brand hue (chroma 0.005-0.02) sit better next to a colored brand. Next to photos, data colors or a strict black-and-white brand, plain greys are right.
    Use that one hue for every grey: text, borders, surfaces and buttons. Warm and cool greys mixed on one page are a common AI tell.
 4. **Proportions.** Neutrals carry most of the surface; the accent covers a small share and marks what matters. The 60-30-10 idea (dominant, secondary, accent) is a useful rough guide, not a rule.
 5. **Semantic colors** get their own hues: green for success, amber for warning, red for danger, blue for info. Adjust their lightness so they fit the palette and pass contrast; never rely on color alone (add icons or text).
+   Muted text on a colored surface is a darker or lighter step of that hue, not grey. Prefer solid colors over stacked transparency, so contrast stays predictable.
 6. **Check contrast** with `scripts/contrast.mjs`: body text at least 4.5:1, large text (24 px, or 19 px bold) and UI boundaries at least 3:1. Aim higher for long reading. APCA is a newer, perception-based model that is useful for tuning, but WCAG 2 ratios are still the compliance standard.
 
 ### Dark themes
@@ -109,6 +128,7 @@ Ease fades and scrims: a two-stop fade to `transparent` leaves a visible edge wh
 ## Spacing
 
 - **One scale, based on 4 px:** 4, 8, 12, 16, 24, 32, 48, 64, 96, 128. Use only these values.
+- **Group with space first,** then alignment, then a line; a box is the last resort. Headings have more space above than below. Use `gap`, not margins on children.
 - **Proximity rule:** space inside a group is smaller than space between groups. A label sits 4-8 px from its field; fields are 16-24 px apart; sections are 64-128 px apart on desktop.
 - **Density levels:** define compact, default and comfortable as variants of the same scale, not ad-hoc numbers.
 - **Section rhythm:** vary section spacing and background to create rhythm, but keep it on the scale. Identical spacing everywhere is monotone; random spacing looks broken.
@@ -116,11 +136,12 @@ Ease fades and scrims: a two-stop fade to `transparent` leaves a visible edge wh
 
 ## Layout
 
-- **Width.** Content containers of about 1100-1280 px for marketing pages, wider for dashboards, and about 65-75 ch for reading columns. Use `min()` and `clamp()` for fluid gutters: `padding-inline: clamp(1rem, 4vw, 3rem)`.
+- **Width.** About 65-75 ch for reading columns, 1100-1280 px as the base column of a marketing page, wider for dashboards. The base column is a line to return to, not a box for every section: on Sell and Show pages some content should leave it (`composition.md`, section 3). Use `min()` and `clamp()` for fluid gutters: `padding-inline: clamp(1rem, 4vw, 3rem)`.
 - **Grid.** A 12-column grid on desktop, 4-6 on mobile. Align everything to it; break it only on purpose (an image bleeding to the edge, an oversized headline).
 - **Composition.** Asymmetry (for example 7/5 or 8/4 splits) usually looks more designed than everything centered or 50/50. Alternate composition between sections to keep scrolling interesting.
 - **Alignment.** Fewer alignment lines look calmer. Left edges of headings, text and buttons should line up.
 - **Responsive.** Design mobile and desktop as separate compositions of the same content, not one shrunk version. Use CSS grid with `auto-fit`/`minmax()`, container queries for components that live in different widths, and `clamp()` for type and space.
+- **Order.** Source order, visual order and tab order are the same at every width.
 - **Hierarchy check.** In a screenshot, blur or squint: you should still see the main heading, the primary action and the structure. If everything has equal weight, hierarchy is missing.
 
 ## Shape and depth
@@ -148,7 +169,7 @@ Ease fades and scrims: a two-stop fade to `transparent` leaves a visible edge wh
 
 ## Imagery
 
-- **Real over stock.** Real product, real people, real places. If none exist, use typography, illustration, diagrams or abstract brand graphics.
+- **Real over stock.** Real product, real people, real places. If none exist, use typography, data or a drawing that holds up (`composition.md`, section 4).
 - **One treatment.** Consistent crop ratios, color grading, corner radius and framing across all images.
 - **Product shots on white** over a light tinted surface: `mix-blend-mode: multiply` makes the white disappear. It also tints the product slightly and does not work on dark surfaces; use a cutout there.
 - **Composition.** Leave space for text where images carry overlays, and ensure text over images keeps 4.5:1 contrast (scrim, gradient overlay or a solid panel).

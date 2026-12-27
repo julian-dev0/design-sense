@@ -1,3 +1,4 @@
+<!-- Adapted in part from impeccable (Apache-2.0, Copyright 2025 Paul Bakaus) and changed. See NOTICE.md. -->
 # Not looking AI-made
 
 People now recognize generated interfaces within seconds, and the recognition costs trust: a page that looks generated suggests nobody cared, so why trust the product. This file lists what gives it away and what to do instead. It is practitioner consensus collected from designers and developers in 2025-2026, not controlled research; single tells prove little, but several together read as "AI".
@@ -21,6 +22,8 @@ People now recognize generated interfaces within seconds, and the recognition co
 | Uniform everything: same radius, same padding, same card height, same gap | Vary on purpose: the primary element bigger, closer and heavier, secondary ones recede; tight clusters and generous gaps |
 | Three identical cards with an icon in a rounded square, title, two lines | Alternating rows with real visuals, one annotated screenshot, a comparison, a list with bold leads; cards only when content is a set of equal items |
 | Bento grid with arbitrary tile sizes | Tile size follows importance, every tile shows something real, or no bento |
+| The metric template: three to four big numbers in cards with a small arrow, sparkline or ring, whatever the user came to do | The one number that needs a decision, with its context; the rest in a table |
+| A dialog for everything | Edit in place, expand the row, or use a page; a modal only when the user must decide before going on |
 | Everything visible at once (table next to form next to export panel) | Progressive disclosure: show what this step needs |
 | The stock hero: one huge number, a small label, a row of three stats, a gradient accent | Open with the thing most typical of this subject: the product, the place, the timetable, a working demo |
 
@@ -31,20 +34,22 @@ People now recognize generated interfaces within seconds, and the recognition co
 | Purple-to-blue or indigo-to-pink gradients, gradient text, glowing orbs and blurred blobs behind the hero | Color with meaning: one accent for action, color from the subject's world; gradients only when they depict something (light, sky, material) |
 | Default framework palettes (Tailwind indigo-500/600, slate, zinc; shadcn defaults) | A palette derived from the brand or subject, defined as your own tokens; remove default palette classes so they cannot creep back |
 | `rounded-2xl` + `shadow-lg` on every card; glassmorphism panels | One shape vocabulary chosen for the direction: maybe square with borders, maybe soft without shadows; shadows only for things that float |
+| Hard offset shadows (`4px 4px 0`) and thick black outlines as instant "character" | Only when the whole direction is neobrutalist by choice |
 | Thin colored left border on panels and callouts as decoration | Only where it encodes something (a status, a quote); otherwise drop it |
 | Dark mode with neon accent as the default look, typically near-black with one acid green or vermilion | Light or dark chosen for the audience and context |
 | The fake newspaper: hairline rules everywhere, square corners, dense columns, on something that is not for reading | Structure that follows the content; editorial devices only for editorial content |
-| The 2026 version: cream or paper background, high-contrast serif, forest green or terracotta, one italic word in the headline, tracked all-caps eyebrow labels | Fine for warm, crafted subjects when executed specifically; elsewhere a reflex. Decide background, type genre and accent per subject |
+| The 2026 version: cream or paper background, serif display, forest green, terracotta or oxblood, one italic word in the headline, tracked all-caps eyebrow labels | Fine for warm, crafted subjects when executed specifically; elsewhere a reflex. Decide background, type genre and accent per subject |
 
 ### Typography
 
 | Tell | Instead |
 |---|---|
-| One default sans for everything (Inter, Roboto, Poppins, DM Sans), weights only regular and bold | A deliberate pairing with real contrast, tuned tracking on display sizes, more than one emphasis tool (size, weight, color, space) |
+| One default sans for everything (Inter, Roboto, Poppins, DM Sans), weights only regular and bold; in a dense tool a neutral sans is fine, there the tell is the missing scale | A deliberate pairing with real contrast, tuned tracking on display sizes, more than one emphasis tool (size, weight, color, space) |
 | One word of the headline in italic, gradient or accent color | Let the whole headline carry the weight, or emphasize the word that actually matters in the sentence, rarely |
-| Small all-caps tracked labels above every heading ("FEATURES", "HOW IT WORKS") | Headings that say something on their own; labels only where they classify |
+| Small all-caps tracked labels above every heading ("FEATURES", "HOW IT WORKS") | No label above a heading by default; the heading says it. Exceptions: the brief or the existing system uses them, or the label is real data (a date, a category) |
 | Numbering 01/02/03 on things that are not steps | Numbers only for real sequences |
 | Labels built as "WORD — fragment" | A normal sentence or a plain heading |
+| Monospace as a costume for "technical" | Monospace for code, IDs and aligned figures |
 | Monospace meta lines with middle dots ("v2.4 · MIT · 2k stars") everywhere | Plain text, or a real data display where data matters |
 
 ### Icons and imagery
@@ -99,7 +104,7 @@ Removing tells leaves a page neutral. What makes it feel authored is evidence th
 Before handing over, check:
 
 1. Swap the business name for a competitor's. Does the page still work unchanged? Then it is generic.
-2. Count the tells from the tables above. More than two that are not deliberate choices: fix them.
+2. Count the tells from the tables above (`audit.js` flags many as `tell-*`, but cannot see all). More than two that are not deliberate choices: fix them.
 3. Search the code for defaults: framework palette classes (`indigo-`, `violet-`, `purple-`), `rounded-2xl`/`rounded-3xl` everywhere, `bg-gradient-to-`, `backdrop-blur` on content panels.
 4. Search the copy for the buzzwords above, and for em dashes and triplets.
 5. Is there at least one element a visitor would remember tomorrow, and does it come from the subject? Point to where it shows up on the page; "the overall feel" does not count.

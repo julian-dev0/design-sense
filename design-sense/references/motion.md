@@ -1,3 +1,4 @@
+<!-- Adapted in part from impeccable (Apache-2.0, Copyright 2025 Paul Bakaus) and changed. See NOTICE.md. -->
 # Motion
 
 Motion explains change: where something came from, where it went, what responded to the user. Decorative motion that explains nothing is noise, and it is one of the fastest ways to make a page feel templated.
@@ -32,6 +33,7 @@ The more often something happens, the less it may move.
 | Small element changes (tooltip, dropdown, accordion) | 150-250 ms |
 | Larger changes (dialog, sheet, page section) | 200-350 ms |
 | Big moves across the screen, page transitions | 300-500 ms |
+| The one authored moment of a Sell or Show page | up to 800 ms, seen once, never blocks reading or clicking |
 
 - Elements entering can take slightly longer than elements leaving; exits should be quick.
 - Use the shortest duration that does not feel abrupt. Too long is much more common than too short.
@@ -102,6 +104,8 @@ Collected from a TikTok by @charles.unemployed (inspired by Jakub Antalik) and a
 - **Popovers grow from their trigger** (set `transform-origin` toward it); dialogs stay centered.
 - **Tooltips** can delay the first pointer hover in a group and skip that delay for nearby triggers for a short window. Make the tooltip available on keyboard focus too.
 - **Drag release** should feel continuous. If a sheet or card settles with a spring, pass its measured release velocity to the spring. At the ends of a custom carousel, reduce movement as the user drags farther past the limit, then return to the edge. Keep button and keyboard navigation available.
+- **Hover moves a child, not the hit area.** If the card itself lifts away from the pointer, it flickers at the edge: `.card:hover .card-surface { translate: 0 -4px }`.
+- **Visible by default.** Content is there without script; animation adds to it. Never start text at `opacity: 0` and wait for an observer.
 - **Interruptible:** for things triggered rapidly (toasts, toggles) use transitions, which retarget midway; keyframe animations restart from zero.
 - **Name the properties:** `transition: transform 160ms, opacity 160ms`, never `transition: all`.
 
@@ -113,6 +117,7 @@ Collected from a TikTok by @charles.unemployed (inspired by Jakub Antalik) and a
 - Frame-based motion (sprites, `steps()`, video, canvas) runs at 24 fps or more; below that it looks choppy.
 - Entry animations for elements that appear: `@starting-style` with transitions; for page and state transitions, the View Transitions API.
 - Scroll-driven animations (`animation-timeline: view()`) run off the main thread; use them sparingly and with a fallback that shows content without animation.
+- Pause loops, canvas and video when off screen or the tab is hidden. Set `will-change` only while something moves.
 - Avoid animation libraries for simple effects; CSS covers most needs.
 - Hover effects only on devices that hover: `@media (hover: hover) and (pointer: fine)`.
 
@@ -132,6 +137,10 @@ Respect the user's setting. Remove movement, keep meaning:
 ```
 
 Better still, design the reduced variant: replace slides and zooms with quick fades, stop parallax and autoplaying video, keep state changes visible. Never flash content more than three times per second.
+
+## Check motion in frames
+
+A still image cannot prove motion. Capture before, first frame, middle, end and about 300 ms later, at normal speed and with reduced motion, and trigger it twice quickly. Look for: the entrance playing again on every state change; a dip where old and new are both half transparent; the old element lingering; a jump at the first or last frame; layout moving next to it; a click that is ignored until it ends.
 
 ## Loading and perceived speed
 
